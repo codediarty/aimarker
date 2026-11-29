@@ -52,6 +52,7 @@ main{padding:18px 0 40px}
 .sub{font-size:13.5px;color:var(--sub)}
 .sub b{color:var(--ink);font-weight:700}
 .up{color:var(--pay);font-weight:800}.down{color:var(--live);font-weight:800}
+.feed li.rf .w,.gfeed li.rf .w{color:var(--live)}.rfl{display:inline-block;margin-right:4px;padding:0 6px;border-radius:6px;font-size:11px;font-weight:800;color:var(--live);border:1px solid currentColor;line-height:17px;vertical-align:1px}
 .spark{display:block;width:100%;height:58px;margin-top:10px}
 /* 오늘 매출 칸(대표 11.27 16:23 '아래가 너무 비는데', '결제 딱 되면 임팩트'): 누적 매출 그래프를 칸에 맞게 키우고, 아래에 사이트별 비중 */
 .rc{display:flex;flex-direction:column;position:relative;overflow:hidden}
@@ -352,6 +353,7 @@ try { const m = /[#&]k=([A-Za-z0-9]{6,64})/.exec(location.hash); if (m) { KEY = 
 const $ = id => document.getElementById(id);
 const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const won = n => Math.round(n || 0).toLocaleString("ko-KR");
+const sgn = n => (n < 0 ? "-" : "+") + won(Math.abs(n));   // 2026.11.29 환불 줄은 -금액
 const kst = t => new Date(t + 9 * 3600e3);
 const dayKey = t => kst(t).toISOString().slice(0, 10);
 const hhmm = t => kst(t).toISOString().slice(11, 16);
@@ -399,7 +401,7 @@ function model() {
   const amcY = Object.assign({}, (AM && AM.amc && AM.amc.yday) || {}, (CH && CH.amc && CH.amc.yday) || {});
   const ORD = AM && AM.ord && AM.ord.ok ? AM.ord : null;   // 결제 · 매출은 아임웹 주문(상점 전체). 못 읽을 때만 서버 기록 방식
   const sv = ORD ? (ORD.list || []) : [].concat((AM && AM.pay) || [], (CH && CH.pay) || []);
-  const evs = sv.map(e => ({ id: "s" + e.id, t: e.t, s: e.s, w: e.w || 0, n: e.n || "" }));
+  const evs = sv.map(e => ({ id: "s" + e.id, t: e.t, s: e.s, w: e.w || 0, n: e.n || "", rf: e.k === "rf" || (e.w || 0) < 0 }));   // 2026.11.29 서버 AM현황 1.5.0: 결제 뒤 취소 · 환불은 결제 줄 + 환불 줄(rf, 음수)
   if (!ORD) ((LV && LV.ev) || []).forEach(e => evs.push({ id: "c" + e.t + e.s + e.w, t: e.t, s: e.s, w: e.w || 0, n: e.n || "결제" }));   // 1.1처럼: 아임웹을 못 읽을 때만 현황판 결제 신호도 셈
   const todayEv = evs.filter(e => dayKey(e.t) === today).sort((a, b) => b.t - a.t), ydEv = evs.filter(e => dayKey(e.t) === yday);
   const T = { live: 0, uv: 0, uvY: 0, pv: 0, nv: 0, chk: 0, chkY: 0, taste: 0, tokUv: 0, tokPay: 0 };
@@ -407,7 +409,7 @@ function model() {
     const L = ((LV && LV.sites) || []).find(x => x.k === S.k) || {};
     const a = amc[S.k] || {}, ay = amcY[S.k] || {};
     const pe = todayEv.filter(e => e.s === S.k);
-    const pay = pe.length, w = pe.reduce((x, e) => x + e.w, 0), chk = Number(a.chkU || 0);
+    const pay = pe.filter(e => !e.rf).length, w = pe.reduce((x, e) => x + e.w, 0), chk = Number(a.chkU || 0);   // 건수는 결제만, 금액은 환불을 뺀 값
     const base = S.g === "tok" ? chk : Number(L.uv || 0);
     rows.push({ S, live: L.live || 0, lt: L.lt || 0, livePg: L.livePg || [], uv: L.uv || 0, pv: L.pv || 0, nv: L.nv || 0, chk, taste: Number(a.tasteU || 0), hum: Number(a.hum || 0), pay, w, base, cv: base ? pay / base : 0, ref: L.ref || [], pg: L.pg || [], h: L.h || {} });
     T.live += L.live || 0; T.uv += L.uv || 0; T.uvY += (L.y && L.y.uv) || 0; T.pv += L.pv || 0; T.nv += L.nv || 0;
@@ -415,12 +417,13 @@ function model() {
     if (S.g === "tok") { T.tokPay += pay; T.tokUv += L.uv || 0; }
   });
   const sum = a => a.reduce((x, e) => x + e.w, 0);
-  T.pay = todayEv.length; T.w = sum(todayEv); T.payY = ydEv.length; T.wY = sum(ydEv);
-  T.wYs = sum(ydEv.filter(e => e.t <= now - 864e5)); T.payYs = ydEv.filter(e => e.t <= now - 864e5).length;   // 어제 이 시각까지
+  const nrf = a => a.filter(e => !e.rf).length, rfs = todayEv.filter(e => e.rf);
+  T.pay = nrf(todayEv); T.w = sum(todayEv); T.payY = nrf(ydEv); T.wY = sum(ydEv); T.rfN = rfs.length; T.rf = -sum(rfs);
+  T.wYs = sum(ydEv.filter(e => e.t <= now - 864e5)); T.payYs = nrf(ydEv.filter(e => e.t <= now - 864e5));   // 어제 이 시각까지
   const hrT = Array(24).fill(0), hrY = Array(24).fill(0), hrN = Array(24).fill(0);
-  todayEv.forEach(e => { hrT[hourOf(e.t)] += e.w; hrN[hourOf(e.t)]++; }); ydEv.forEach(e => { hrY[hourOf(e.t)] += e.w; });
+  todayEv.forEach(e => { hrT[hourOf(e.t)] += e.w; if (!e.rf) hrN[hourOf(e.t)]++; }); ydEv.forEach(e => { hrY[hourOf(e.t)] += e.w; });
   const hrV = Array(24).fill(0); rows.forEach(r => Object.keys(r.h).forEach(k => { hrV[+k] += r.h[k]; }));
-  const prods = {}; todayEv.forEach(e => { const k = prodOf(e.n); const p = prods[k] = prods[k] || { k, n: 0, w: 0 }; p.n++; p.w += e.w; });
+  const prods = {}; todayEv.forEach(e => { const k = prodOf(e.n); const p = prods[k] = prods[k] || { k, n: 0, w: 0 }; if (!e.rf) p.n++; p.w += e.w; });
   rows.sort((a, b) => b.w - a.w || b.live - a.live || b.uv - a.uv || a.S.i - b.S.i);
   return { rows, T, todayEv, ydEv, hrT, hrY, hrN, hrV, prods: Object.values(prods).sort((a, b) => b.w - a.w || b.n - a.n), ORD };
 }
@@ -467,7 +470,7 @@ function goalDraw(M) {
   GL = G ? Object.assign(G, { w: T.w }) : null;
   const evs = M.todayEv.slice(0, 3);
   $("gFeed").innerHTML = evs.map(e => { const S = BY[e.s] || { n: e.s ? e.s : "성균관컨설팅", c: "#8a93a6" }, c = G ? e.w / G.goal : 0;
-    return '<li' + (!seen[e.id] && now - T0 > 15000 ? ' class="new"' : "") + ' title="' + hhmm(e.t) + " · " + esc(S.n) + " · " + esc(prodOf(e.n)) + '"><span class="n"><span class="chip"><i style="background:' + S.c + '"></i><b>' + esc(S.n) + '</b></span></span><span class="w tnum">+' + won(e.w) + "원</span>" + (G ? '<span class="c tnum" title="목표의 ' + (c * 100).toFixed(1) + '%">+' + (c * 100).toFixed(c < 0.1 ? 1 : 0) + "%</span>" : "<span></span>") + "</li>"; }).join("") || '<li class="empty muted">오늘 첫 결제를 기다리는 중</li>';
+    return '<li class="' + (e.rf ? "rf" : "") + (!seen[e.id] && now - T0 > 15000 ? " new" : "") + '" title="' + hhmm(e.t) + " · " + esc(S.n) + " · " + (e.rf ? "환불 · " : "") + esc(prodOf(e.n)) + '"><span class="n"><span class="chip"><i style="background:' + S.c + '"></i><b>' + esc(S.n) + '</b></span>' + (e.rf ? '<b class="rfl">환불</b>' : "") + '</span><span class="w tnum">' + sgn(e.w) + "원</span>" + (G ? '<span class="c tnum" title="목표의 ' + (c * 100).toFixed(1) + '%">' + (c < 0 ? "-" : "+") + (Math.abs(c) * 100).toFixed(Math.abs(c) < 0.1 ? 1 : 0) + "%</span>" : "<span></span>") + "</li>"; }).join("") || '<li class="empty muted">오늘 첫 결제를 기다리는 중</li>';
   if (!G) {
     card.classList.remove("done"); $("gP").textContent = "-"; $("gSt").textContent = "";
     $("gS").textContent = "지난 날 매출을 아임웹에서 불러오는 중"; fill.style.width = "0"; lap.style.width = "0"; txt.textContent = ""; $("gGoal").textContent = "목표"; $("gLeft").innerHTML = "&nbsp;";
@@ -536,7 +539,7 @@ function cumDraw(M) {
   a.dots.forEach(([x, v], i) => { g += '<circle cx="' + X(x) + '" cy="' + Y(v) + '" r="10" fill="transparent" data-i="' + i + '"/>'; });
   el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' + g + "</svg>";
   el.querySelectorAll("circle[data-i]").forEach(c => { const [, v, e] = a.dots[+c.dataset.i], S = BY[e.s] || { n: e.s || "성균관컨설팅" };
-    c.addEventListener("mousemove", ev => showTip(ev, hhmm(e.t) + " · " + esc(S.n) + " +" + won(e.w) + "원<br>이때까지 오늘 " + won(v) + "원")); c.addEventListener("mouseleave", hideTip); });
+    c.addEventListener("mousemove", ev => showTip(ev, hhmm(e.t) + " · " + esc(S.n) + " " + (e.rf ? "환불 " : "") + sgn(e.w) + "원<br>이때까지 오늘 " + won(v) + "원")); c.addEventListener("mouseleave", hideTip); });
 }
 /* ---------- 사이트별 오늘 매출 비중 ---------- */
 function mixDraw(M) {
@@ -622,22 +625,23 @@ function render() {
   if (topS) F.push(["오늘 매출 1위", '<span class="chip"><i style="background:' + topS.S.c + '"></i>' + esc(topS.S.n) + "</span> " + won(topS.w) + "원"]);
   const ph = M.hrN.indexOf(Math.max(...M.hrN));
   if (T.pay) F.push(["결제가 가장 많은 때", ph + "시대 · " + M.hrN[ph] + "건 · " + won(M.hrT[ph]) + "원"]);
-  if (M.todayEv[0]) { const e = M.todayEv[0], S = BY[e.s] || { n: "성균관컨설팅" }; F.push(["마지막 결제", ago(e.t) + " · " + esc(S.n) + " " + esc(prodOf(e.n))]); }
+  { const e = M.todayEv.find(x => !x.rf); if (e) { const S = BY[e.s] || { n: "성균관컨설팅" }; F.push(["마지막 결제", ago(e.t) + " · " + esc(S.n) + " " + esc(prodOf(e.n))]); } }
+  if (T.rfN) F.push(["오늘 환불", T.rfN + "건 · -" + won(T.rf) + "원"]);
   const bp = M.prods[0]; if (bp) F.push(["가장 많이 팔린 상품", esc(bp.k) + " · " + bp.n + "건"]);
   if (busy[0]) F.push(["지금 가장 붐비는 곳", esc(busy[0].S.n) + " · " + busy[0].live + "명"]);
   { const m = {}; M.rows.forEach(r => r.ref.forEach(x => { const k = srcName(x[0]); m[k] = (m[k] || 0) + x[1]; })); const top = Object.keys(m).sort((a, b) => m[b] - m[a])[0]; if (top) F.push(["가장 많이 들어온 길", esc(top) + " · " + m[top] + "번"]); }
   const hum = M.rows.reduce((x, r) => x + r.hum, 0); if (hum) F.push(["오늘 유료 휴머나이징", won(hum) + "번 실행"]);
   if (T.payY) F.push(["어제 하루", T.payY + "건 · " + won(T.wY) + "원"]);
   if (T.chk) F.push(["무료 검사 → 결제", (cv * 100).toFixed(1) + '% <span style="font-weight:600;color:var(--faint);font-size:13px">· ' + won(T.chk) + "명 → " + T.tokPay + "건 · 목표 10%</span>"]);
-  const PRI = ["오늘 매출 1위", "마지막 결제", "가장 많이 들어온 길", "지금 가장 붐비는 곳", "무료 검사 → 결제", "가장 많이 팔린 상품", "결제가 가장 많은 때"];
+  const PRI = ["오늘 매출 1위", "마지막 결제", "오늘 환불", "가장 많이 들어온 길", "지금 가장 붐비는 곳", "무료 검사 → 결제", "가장 많이 팔린 상품", "결제가 가장 많은 때"];
   F.sort((a, b) => (PRI.indexOf(a[0]) + 99) % 99 - (PRI.indexOf(b[0]) + 99) % 99);
   $("facts").innerHTML = F.slice(0, 5).map(f => '<div class="fact">' + f[0] + "<b>" + f[1] + "</b></div>").join("") || '<div class="fact">오늘 첫 결제를 기다리는 중<b>아직 없음</b></div>';
   /* 시간대별 매출 */
   barChart($("hrRev"), [{ vals: M.hrY, color: "var(--gray)", name: "어제" }, { vals: M.hrT, color: "var(--pay)", name: "오늘" }], { h: 220, grow: 1, label: "시간대별 매출, 오늘과 어제", fmt: shortWon, fmtTip: v => won(v) + "원" });
   barChart($("hrVis"), [{ vals: M.hrV, color: "var(--blue)", name: "페이지" }], { h: 220, grow: 1, label: "오늘 시간대별 방문", fmt: v => won(v), fmtTip: v => won(v) + "쪽" });
   /* 실시간 결제 */
-  $("feedN").textContent = T.pay ? "오늘 " + T.pay + "건" : "";
-  $("feed").innerHTML = M.todayEv.slice(0, 14).map(e => { const S = BY[e.s] || { n: e.s ? e.s : "성균관컨설팅", c: "#8a93a6" }; return '<li' + (!seen[e.id] && now - T0 > 15000 ? ' class="new"' : "") + '><span class="t tnum">' + hhmm(e.t) + '</span><span class="n"><span class="chip" style="font-size:13px"><i style="background:' + S.c + '"></i>' + esc(S.n) + "</span><span>" + esc(prodOf(e.n)) + '</span></span><span class="w tnum">+' + won(e.w) + "원</span></li>"; }).join("") || '<li class="empty">아직 오늘 결제가 없습니다</li>';
+  $("feedN").textContent = T.pay || T.rfN ? "오늘 " + T.pay + "건" + (T.rfN ? " · 환불 " + T.rfN + "건" : "") : "";
+  $("feed").innerHTML = M.todayEv.slice(0, 14).map(e => { const S = BY[e.s] || { n: e.s ? e.s : "성균관컨설팅", c: "#8a93a6" }; return '<li class="' + (e.rf ? "rf" : "") + (!seen[e.id] && now - T0 > 15000 ? " new" : "") + '"><span class="t tnum">' + hhmm(e.t) + '</span><span class="n"><span class="chip" style="font-size:13px"><i style="background:' + S.c + '"></i>' + esc(S.n) + "</span><span>" + (e.rf ? '<b class="rfl">환불</b>' : "") + esc(prodOf(e.n)) + '</span></span><span class="w tnum">' + sgn(e.w) + "원</span></li>"; }).join("") || '<li class="empty">아직 오늘 결제가 없습니다</li>';
   /* 사이트 순위 */
   const maxW = Math.max(1, ...M.rows.map(r => r.w));
   $("tbl").tBodies[0].innerHTML = M.rows.map((r, i) => {
@@ -670,12 +674,12 @@ function render() {
     const S = BY[e.s] || { n: e.s, c: "#8a93a6" }, k = e.t + "|" + e.s + "|" + e.p, nw = !seenV[k] && now - T0 > 15000; seenV[k] = 1;
     return "<li" + (nw ? ' class="new"' : "") + '><span class="t tnum">' + hhmm(e.t) + '</span><span class="n"><span class="chip" style="font-size:13px"><i style="background:' + S.c + '"></i>' + esc(S.n) + "</span><span>" + esc(pageName(e.p)) + '</span></span><span class="src">' + esc(srcName(e.r)) + (e.f ? "<b>처음</b>" : "") + "</span></li>";
   }).join("") || '<li class="empty">아직 오늘 들어온 사람이 없습니다</li>';
-  $("foot").innerHTML = "결제 · 매출은 성균관컨설팅 아임웹 상점의 실제 결제 주문입니다(취소 · 입금 대기는 뺌, 2분마다 확인, 손님이 결제하는 중에는 잠시 앞 값). 무료 검사 · 맛보기는 AIMarker · 카피휴먼 서버가 센 사람 수(같은 브라우저는 6시간에 한 번)입니다. 방문은 사이트마다 따로 셉니다(같은 사람이 두 사이트에 오면 두 번). 11월 27일은 9시 15분부터 셌고 성균관컨설팅 · 논문AI 는 11시쯤, 한국AI윤리위원회는 11시 35분쯤부터 셌습니다(28일부터는 모두 0시부터). 지금 접속은 화면을 보고 있는 사람(보는 동안 30초마다 신호, 1분 15초 안에 신호가 온 사람. 다른 탭 · 앱으로 넘어가면 30초 뒤에 빠지므로, 같은 휴대폰으로 사이트를 보다 현황판으로 넘어와도 30초 동안은 보임)이고, 0명인 사이트 옆 시간은 마지막으로 들어온 때입니다. 방금 들어온 사람은 수집기가 받은 최근 40명(브라우저 번호 없이 사이트 · 페이지 · 들어온 곳만)입니다. 성균관컨설팅 방문은 아임웹 통계와 세는 방법이 다릅니다. 아임웹 홈 화면의 방문자는 아임웹 안내로는 IP 기준이라 더 크게 나오고, 같은 아임웹의 유입 경로 분석 방문자 수는 그보다 적습니다(11월 26일: 홈 75명 · 유입 경로 분석 59명). 현황판은 검색 로봇 · 관리자 화면 · 디자인 모드를 빼고 브라우저마다 하루 한 번 세서 유입 경로 분석 숫자에 더 가깝습니다. 누적 매출은 11월 27일 전까지의 매출을 시작 금액으로 두고, 11월 27일부터 날마다 아임웹 실제 결제(오늘 매출과 같은 규칙)를 더한 값입니다. 순이익은 누적 매출에서 20%를 뺀 금액입니다. 오늘 목표는 오늘을 뺀 최근 30일의 하루 평균 매출(같은 아임웹 실제 결제 기준)을 100%로 둔 것이고, 100%를 넘으면 막대가 금색으로 바뀌고 넘은 만큼은 분홍 막대로 보입니다. 하루는 한국 시간 0시부터 다음 날 0시 전까지입니다.";
+  $("foot").innerHTML = "결제 · 매출은 성균관컨설팅 아임웹 상점의 실제 결제 주문입니다(입금 대기는 뺌, 2분마다 확인, 손님이 결제하는 중에는 잠시 앞 값). 결제 뒤 취소 · 환불된 주문은 결제 줄과 환불 줄(-금액)로 따로 보이고 매출에서 환불 금액만큼 빠집니다(부분 환불은 환불한 금액만, 건수는 결제만 셈). 무료 검사 · 맛보기는 AIMarker · 카피휴먼 서버가 센 사람 수(같은 브라우저는 6시간에 한 번)입니다. 방문은 사이트마다 따로 셉니다(같은 사람이 두 사이트에 오면 두 번). 11월 27일은 9시 15분부터 셌고 성균관컨설팅 · 논문AI 는 11시쯤, 한국AI윤리위원회는 11시 35분쯤부터 셌습니다(28일부터는 모두 0시부터). 지금 접속은 화면을 보고 있는 사람(보는 동안 30초마다 신호, 1분 15초 안에 신호가 온 사람. 다른 탭 · 앱으로 넘어가면 30초 뒤에 빠지므로, 같은 휴대폰으로 사이트를 보다 현황판으로 넘어와도 30초 동안은 보임)이고, 0명인 사이트 옆 시간은 마지막으로 들어온 때입니다. 방금 들어온 사람은 수집기가 받은 최근 40명(브라우저 번호 없이 사이트 · 페이지 · 들어온 곳만)입니다. 성균관컨설팅 방문은 아임웹 통계와 세는 방법이 다릅니다. 아임웹 홈 화면의 방문자는 아임웹 안내로는 IP 기준이라 더 크게 나오고, 같은 아임웹의 유입 경로 분석 방문자 수는 그보다 적습니다(11월 26일: 홈 75명 · 유입 경로 분석 59명). 현황판은 검색 로봇 · 관리자 화면 · 디자인 모드를 빼고 브라우저마다 하루 한 번 세서 유입 경로 분석 숫자에 더 가깝습니다. 누적 매출은 11월 27일 전까지의 매출을 시작 금액으로 두고, 11월 27일부터 날마다 아임웹 실제 결제(오늘 매출과 같은 규칙)를 더한 값입니다. 순이익은 누적 매출에서 20%를 뺀 금액입니다. 오늘 목표는 오늘을 뺀 최근 30일의 하루 평균 매출(같은 아임웹 실제 결제 기준)을 100%로 둔 것이고, 100%를 넘으면 막대가 금색으로 바뀌고 넘은 만큼은 분홍 막대로 보입니다. 하루는 한국 시간 0시부터 다음 날 0시 전까지입니다.";
   /* 새 결제 축하 */
   const fresh = M.todayEv.filter(e => !seen[e.id]);
   fresh.forEach(e => { seen[e.id] = 1; });
   if (fresh.length) saveSeen();
-  if (now - T0 > 15000) { const fr = fresh.filter(e => now - e.t < 30 * 60000).reverse(), g = GL ? GL.goal : 0; let run = T.w - fr.reduce((a, e) => a + e.w, 0); fr.forEach(e => { const b = run; run += e.w; celebrate(e, run, b, g); }); }
+  if (now - T0 > 15000) { const fr = fresh.filter(e => !e.rf && now - e.t < 30 * 60000).reverse(), g = GL ? GL.goal : 0; let run = T.w - fr.reduce((a, e) => a + e.w, 0); fr.forEach(e => { const b = run; run += e.w; celebrate(e, run, b, g); }); }
 }
 function drawWhere(M) {
   let L = [];
