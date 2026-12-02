@@ -22,7 +22,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = "20261127b"
+VER = "20261202a"
 TODAY = "2026-11-26"
 
 # 13.10 CSS 묶음(속도): 페이지마다 따로 읽던 CSS(최대 10개)를 두 파일로 합치고 줄임(rcssmin 이 있으면, 없으면 그대로 이어 붙임).
@@ -796,10 +796,11 @@ TOKEN_PRODUCT_ID = SITE + "humanize/#tokens"
 
 
 def return_policy_ld():
-    """이용약관 제7조의4(환불 제한, 2026.11.22): 쓴 토큰은 환불 없음, 남은 유료 토큰은 충전한 날부터 1년 안 요청분만 10% 빼고 환불,
-    법에 따른 청약철회(충전한 날부터 7일 안, 쓰지 않은 유료 토큰)는 빼지 않음. 구글 형식에는 이 7일 청약철회를 그대로 적음.
+    """이용약관 제7조의4(환불 및 정산 기준, 2026.12.02 대표 개정): 7일 안에는 남은 유료 토큰을 정상 단가(토큰당 99원)로 쓴 금액을 뺀 만큼,
+    7일이 지나면 그 금액의 50%. 쓰지 않은 토큰을 7일 안에 돌려받는 경우를 구글 형식에 7일로 적음.
+    (예전 2026.11.22: 쓴 토큰은 환불 없음, 남은 유료 토큰은 1년 안 요청분만 10% 빼고, 7일 안 청약철회는 빼지 않음)
     디지털 상품이라 돌려보낼 물건이 없으므로 returnMethod(우편 · 매장 반품)는 적지 않음"""
-    return {"@type": "MerchantReturnPolicy", "@id": RETURN_POLICY_ID, "name": "토큰 · 디지털 상품 환불 기준(이용약관 제7조의4 환불 제한)",
+    return {"@type": "MerchantReturnPolicy", "@id": RETURN_POLICY_ID, "name": "토큰 · 디지털 상품 환불 기준(이용약관 제7조의4 환불 및 정산 기준)",
             "applicableCountry": "KR", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 7,
             "returnFees": "https://schema.org/FreeReturn", "refundType": "https://schema.org/FullRefund", "merchantReturnLink": SITE + "terms/#norefund"}
 
