@@ -10,7 +10,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 실시간 현황판 2.0(2026.11.27, 대표 '디자인도 별로 · 더 흥미로운 정보'): 매출이 먼저, 지금 접속 · 오늘 방문 · 전환이 한 줄,
-   그 아래 시간대 · 실시간 결제 · 사이트 순위 · 상품 · 흐름. 차트는 한 색(오늘)과 회색(어제)만, 사이트 색은 이름 옆 작은 칩에만 */
+   그 아래 시간대 · 실시간 결제 · 사이트 순위 · 상품 · 흐름. 차트는 한 색(오늘)과 회색(어제)만, 사이트 색은 이름 옆 작은 칩에만
+   2.6(2026.12.04 대표 '시간대별 매출은 불필요, 차라리 그 자리에 사이트 순위'): 실시간 결제 옆 큰 칸에 사이트 순위(아래에 따로 있던 순위 칸은 위로 옮김) */
 :root{--bg:#f6f7fb;--card:#fff;--ink:#101828;--sub:#5b6475;--faint:#8a93a6;--line:#e6e9f0;--soft:#eef1f6;--pay:#0e9f6e;--payS:#d7f2e6;--live:#e11d48;--blue:#2563eb;--gray:#c3c9d5;--gold:#e8a200;--gold2:#ffd43b;--goldT:#9a6700;--shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06)}
 @media (prefers-color-scheme:dark){:root{--bg:#0a0d14;--card:#111622;--ink:#eef1f7;--sub:#a3abbd;--faint:#717a8f;--line:#1f2635;--soft:#171d2b;--pay:#2fd08c;--payS:#123a2b;--live:#ff4d6d;--blue:#5b8cff;--gray:#3a4357;--gold:#ffc53d;--gold2:#ffe58a;--goldT:#ffc53d;--shadow:0 1px 0 rgba(255,255,255,.02),0 10px 30px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;min-width:0}
@@ -351,9 +352,8 @@ footer{color:var(--faint);font-size:12.5px;padding:18px 0 34px;line-height:1.75}
   <section class="facts" id="facts" aria-label="지금 눈여겨볼 것"></section>
   <section class="row2">
     <div class="card">
-      <h2>시간대별 매출 <span class="note">한국 시간 0시부터 · 막대에 마우스를 올리면 금액</span></h2>
-      <div class="legend"><span><i style="background:var(--pay)"></i>오늘</span><span><i style="background:var(--gray)"></i>어제</span></div>
-      <div class="chart" id="hrRev"></div>
+      <h2>사이트 순위 <span class="note">오늘 매출 순 · 방문은 사이트마다 따로 셈</span></h2>
+      <div class="scroll"><table id="tbl"><thead><tr><th>#</th><th>사이트</th><th>지금</th><th>방문</th><th class="hm">무료 검사</th><th class="hm">맛보기</th><th>결제</th><th>매출</th><th>전환</th></tr></thead><tbody></tbody></table></div>
     </div>
     <div class="card">
       <h2>실시간 결제 <span class="note" id="feedN"></span></h2>
@@ -365,10 +365,6 @@ footer{color:var(--faint);font-size:12.5px;padding:18px 0 34px;line-height:1.75}
     <div class="dsum" id="dSum"></div>
     <div class="chart dly" id="dly"></div>
     <div class="legend" id="dLg" style="flex-wrap:wrap;margin-top:8px"></div>
-  </section>
-  <section class="card" style="margin-top:14px">
-    <h2>사이트 순위 <span class="note">오늘 매출 순 · 방문은 사이트마다 따로 셈</span></h2>
-    <div class="scroll"><table id="tbl"><thead><tr><th>#</th><th>사이트</th><th>지금</th><th>방문</th><th class="hm">무료 검사</th><th class="hm">맛보기</th><th>결제</th><th>매출</th><th>전환</th></tr></thead><tbody></tbody></table></div>
   </section>
   <section class="row3">
     <div class="card"><h2>잘 팔린 상품 <span class="note">오늘</span></h2><ul class="bars" id="prod"></ul></div>
@@ -743,8 +739,8 @@ function render() {
   const PRI = ["오늘 매출 1위", "마지막 결제", "오늘 환불", "가장 많이 들어온 길", "지금 가장 붐비는 곳", "무료 검사 → 결제", "가장 많이 팔린 상품", "결제가 가장 많은 때"];
   F.sort((a, b) => (PRI.indexOf(a[0]) + 99) % 99 - (PRI.indexOf(b[0]) + 99) % 99);
   $("facts").innerHTML = F.slice(0, 5).map(f => '<div class="fact">' + f[0] + "<b>" + f[1] + "</b></div>").join("") || '<div class="fact">오늘 첫 결제를 기다리는 중<b>아직 없음</b></div>';
-  /* 시간대별 매출 */
-  barChart($("hrRev"), [{ vals: M.hrY, color: "var(--gray)", name: "어제" }, { vals: M.hrT, color: "var(--pay)", name: "오늘" }], { h: 220, grow: 1, label: "시간대별 매출, 오늘과 어제", fmt: shortWon, fmtTip: v => won(v) + "원" });
+  /* 시간대별 매출: 2.6(대표 12.04 '불필요, 그 자리에 사이트 순위')부터 화면에서 뺌. 칸이 다시 생기면 그대로 그림 */
+  if ($("hrRev")) barChart($("hrRev"), [{ vals: M.hrY, color: "var(--gray)", name: "어제" }, { vals: M.hrT, color: "var(--pay)", name: "오늘" }], { h: 220, grow: 1, label: "시간대별 매출, 오늘과 어제", fmt: shortWon, fmtTip: v => won(v) + "원" });
   barChart($("hrVis"), [{ vals: M.hrV, color: "var(--blue)", name: "페이지" }], { h: 220, grow: 1, label: "오늘 시간대별 방문", fmt: v => won(v), fmtTip: v => won(v) + "쪽" });
   /* 실시간 결제 */
   $("feedN").textContent = T.pay || T.rfN ? "오늘 " + T.pay + "건" + (T.rfN ? " · 환불 " + T.rfN + "건" : "") : "";
