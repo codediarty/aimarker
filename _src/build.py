@@ -22,7 +22,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-VER = "20261204a"
+VER = "20261204b"
 TODAY = "2026-11-26"
 
 # 13.10 CSS 묶음(속도): 페이지마다 따로 읽던 CSS(최대 10개)를 두 파일로 합치고 줄임(rcssmin 이 있으면, 없으면 그대로 이어 붙임).
@@ -232,7 +232,7 @@ CREDITS = [
     {"id": "lt", "name": "라이트", "cr": 100, "base": 100, "price": 9900, "per": "99원", "who": "AI 작성률 낮추기, 미니멀하게", "doc": "레포트", "pg": 10},
     {"id": "pl", "name": "플러스", "cr": 350, "base": 350, "price": 19900, "per": "약 57원", "who": "AI 작성률 낮추기, 합리적으로", "doc": "레포트", "pg": 35},
     {"id": "pr", "name": "프로", "cr": 1000, "base": 1000, "price": 39900, "per": "약 40원", "who": "AI 작성률 낮추기, 더 효과적으로", "tag": "추천 요금제", "save": 30, "doc": "논문", "pg": 100},
-    {"id": "mx", "name": "맥스", "cr": 2000, "base": 2000, "price": 69900, "per": "약 34원", "who": "반복 변환으로 AI 작성률 극한까지 낮추기", "tag": "최대 할인 혜택", "save": 39, "doc": "논문", "pg": 250},
+    {"id": "mx", "name": "맥스", "cr": 2000, "base": 2000, "price": 69900, "per": "약 34원", "who": "반복 변환으로 AI 작성률 극한까지 낮추기", "tag": "최대 할인 혜택", "save": 40, "save_tx": "약 40%", "doc": "논문", "pg": 250},
 ]
 # 13.31(2026.11.22 대표) 플러스 300 → 350 · 프로 750 → 1,000 · 맥스 1,500 → 2,000토큰(값은 그대로), 칸 설명 네 줄도 대표 문구로.
 # 서버는 AM서버.gs 1.3.2 새 상품 pl2 · pr2 · mx2(아임웹 97 · 98 · 99). 예전 pl · pr · mx 코드는 산 토큰 그대로.
@@ -318,7 +318,7 @@ def pack17_html(t, root, mode="link"):
         btn = '<button class="k-btn %s" type="button" data-buy="%s">%s</button>' % (kind, t["id"], label)
     else:
         btn = '<a class="k-btn %s" href="%shumanize/#buy-%s">%s</a>' % (kind, root, t["id"], label)
-    sv = ('<p class="tk17-sv">플러스 대비 이용 단가 <b>%d%% 절감</b></p>' % t["save"]) if t.get("save") else ''   # 13.40 대표 문구(예전 '플러스 대비 토큰당 약 N% 절약')
+    sv = ('<p class="tk17-sv">플러스 대비 이용 단가 <b>%s 절감</b></p>' % (t.get("save_tx") or "%d%%" % t["save"])) if t.get("save") else ''   # 13.40 대표 문구(예전 '플러스 대비 토큰당 약 N% 절약')
     # 2026.11.22 대표: 카피휴먼처럼 프로 · 맥스는 같은 토큰을 플러스 단가로 샀을 때의 금액을 줄 그어 보여 줌(CSS 묶음은 그대로 두려고 style 속성으로)
     st = ('<s title="정가" style="font-size:14.5px;font-weight:600;color:#8A94A6;text-decoration-thickness:1.5px;font-variant-numeric:tabular-nums">'
           '<span class="k-sr">정가 </span>%s원</s>' % format({1000: 60000, 2000: 120000}.get(t["cr"]) or int(round(t["cr"] * 19900 / 350)), ",")) if t.get("save") else ''   # 2026.11.23 22:23 대표: 정가 60,000원 · 120,000원. 2026.11.24 고침: 이 조건(if t.get("save"))이 주석 안으로 들어가 라이트 '정가 5,686원' · 플러스 '정가 19,900원'까지 줄 그어 보였음 → 프로 · 맥스만
@@ -335,7 +335,7 @@ def credit_table_html():
     rows = []
     for t in CREDITS:
         tag = t.get("tag", "")
-        sv = ('<small class="tk17-sv">플러스 대비 이용 단가 %d%% 절감</small>' % t["save"]) if t.get("save") else ''
+        sv = ('<small class="tk17-sv">플러스 대비 이용 단가 %s 절감</small>' % (t.get("save_tx") or "%d%%" % t["save"])) if t.get("save") else ''
         rows.append('<tr%s><th scope="row">%s%s</th><td data-h="가격">%s원</td><td data-h="제공 토큰">%s토큰</td><td data-h="토큰당 가격"><span>%s%s</span></td><td data-h="이용 안내">%s</td></tr>'
                     % (' class="best"' if (tag.startswith("BEST") or tag == "추천 요금제") else (' class="top"' if tag else ''), t["name"], (' <em>%s</em>' % tag) if tag else '',
                        format(t["price"], ","), tk(t["cr"]), t["per"], sv, t["who"]))
@@ -608,7 +608,7 @@ MENU_GROUPS = [("마킹과 검색", [("label/", "fingerprint", "AI 마킹", "코
 #   (주소, key, 이름, 한 줄 설명, 휴대폰 메뉴에 넣을지, 칩 이름). 글은 _src/tools/lp138_a.py · lp138_b.py · lp138_c.py · lp138_d.py
 #   13.12c(10.30) 지피티킬러 낮추기 · 직접 쓴 글이 AI로 나왔을 때 · AI 검사기 우회 대신 고쳐 쓰기를 더함(우회 안내는 휴대폰 메뉴에 넣지 않음)
 GUIDES = [("ai-rate/", "ai-rate", "AI 작성률 낮추기 · AI 낮추는 방법", "AI 패턴을 찾아 그 문장만 사람 문장으로", True, "AI 작성률 낮추기"),
-          ("copykiller/", "copykiller", "카피킬러 AI 낮추기 · 표절률 낮추기", "AI 의심 문장과 표절률을 나눠 고치는 순서", True, "카피킬러 AI 낮추기"),
+          ("copykiller/", "copykiller", "카피킬러 AI 낮추기 · 표절률 낮추기", "AI 패턴 문장과 표절률을 나눠 고치는 순서", True, "카피킬러 AI 낮추기"),
           ("gptkiller/", "gptkiller", "GPT킬러 · 지피티킬러 낮추기", "GPT킬러 점수, 잡힌 문장만 다시 쓰는 순서", True, "GPT킬러 낮추기", "GPT킬러 낮추기 · 지피티킬러 낮추기"),
           ("ai-detector/", "ai-detector", "GPT킬러 · AI 탐지기 대비", "탐지기가 보는 패턴과 고쳐 쓰는 법", True, "GPT킬러 · AI 탐지기"),
           ("ai-plagiarism/", "ai-plagiarism", "AI 표절률 낮추기", "챗GPT 표절률이 출처로 안 내려가는 까닭", True, "AI 표절률 낮추기", "AI 표절 검사 · AI 표절률 낮추기 · AI 표절 낮추기"),
