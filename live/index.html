@@ -239,6 +239,10 @@ td.rk{width:34px;color:var(--faint);font-weight:700}
 .share .bar i{display:block;height:100%;background:var(--pay);border-radius:99px}
 .dots{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--live)}
+/* 2.6 사이트 순위를 실시간 결제 옆 칸(1.7fr)으로 옮김: 그 칸 너비 안에 들게 칸 여백 · 매출 막대를 줄이고, 화면이 좁은 컴퓨터(1101~1300px)에서는 무료 검사 · 맛보기 칸을 숨김 */
+.row2 th,.row2 td{padding-left:8px;padding-right:8px}
+.row2 .share .bar{width:80px}
+@media (min-width:1101px) and (max-width:1300px){.row2 th.hm,.row2 td.hm{display:none}}
 .cvp{display:inline-block;min-width:48px}
 .cvp.hit{color:var(--pay);font-weight:800}
 tr.flash td{animation:fl 2.6s ease-out}
