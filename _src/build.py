@@ -760,9 +760,10 @@ def footer(root):
             '<div id="aimarker" class="ft-label"></div></div>'
             '<div class="k-ft-cols">%s</div></div>%s'
             '<div class="k-ft-biz">%s<br>'
-            '<span>AIMarker 마크는 표시와 그 근거를 기록하는 것이며, 법률 자문을 대신하거나 개별 콘텐츠의 적법성을 보증하지 않습니다. 광고 검수 결과는 위험 후보와 근거입니다. AI 작성률은 정해진 기준에 따른 추정이며 증명이 아닙니다. AI 표시 문구는 <a href="https://kaiec.kr/" target="_blank" rel="noopener">한국AI윤리위원회</a> 기준을 따릅니다.</span><br>'
+            '<span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px;vertical-align:-2px;margin-right:5px">%s</svg><b>넣은 글과 파일은 저장하지 않습니다.</b> 글은 검사하거나 다듬을 때만 HTTPS로 보내고, 처리한 뒤 바로 버립니다. 한글 · 워드 · PDF 파일과 이미지는 이 브라우저 안에서만 읽고 서버로 보내지 않습니다.</span><br>'   # 12.05 12:59 대표: 법률 자문 · 적법성 문장은 바닥글에서 빼고 보안을 강조(약관 제4조 · 검수 화면의 '후보와 근거'는 그대로)
+            '<span>AI 작성률은 정해진 기준에 따른 추정이며 증명이 아닙니다. AI 표시 문구는 <a href="https://kaiec.kr/" target="_blank" rel="noopener">한국AI윤리위원회</a> 기준을 따릅니다.</span><br>'
             '<span>© 2026 AIMarker(에이아이마커)</span></div></div></footer>'
-            % (brand(root), kaiec_badge(root=root), ico("phone"), colhtml, std, "".join(biz)))
+            % (brand(root), kaiec_badge(root=root), ico("phone"), colhtml, std, "".join(biz), ICONS["lock"]))
 
 
 def local_service_ld(ind, url):
