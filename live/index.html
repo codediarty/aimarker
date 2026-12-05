@@ -417,6 +417,7 @@ const ago = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 1 
 const pct = r => (r * 100).toFixed(r && r < 0.1 ? 1 : 0) + "%";
 function setCfg(meta) { CFG = meta; SITES = meta.sites || []; BY = {}; SITES.forEach((s, i) => { BY[s.k] = Object.assign({ i }, s); }); }
 let LV = null, AM = null, CH = null, lastOk = 0, sound = false, whereTab = "pg";
+let lvAt = 0, srvAt = 0, srvOk = 0, back = 0;   // 2.8(대표 12.05 13:45 '화면 내려갔을 때 자동으로 업데이트'): 가려진 동안에도 느리게 받음 · 돌아오면 '새로 받는 중'(tick 보다 먼저 선언)
 const SRCN = [[/(^|\.)search\.naver\.com$/, "네이버 검색"], [/(^|\.)blog\.naver\.com$/, "네이버 블로그"], [/(^|\.)cafe\.naver\.com$/, "네이버 카페"], [/(^|\.)naver\.com$/, "네이버"],
   [/(^|\.)google\./, "구글"], [/(^|\.)bing\.com$/, "빙"], [/(^|\.)daum\.net$/, "다음"], [/(^|\.)(chatgpt\.com|openai\.com)$/, "ChatGPT"], [/perplexity/, "Perplexity"],
   [/(^|\.)youtube\.com$/, "유튜브"], [/instagram/, "인스타그램"], [/(^|\.)(facebook\.com|fb\.com)$/, "페이스북"], [/kakao/, "카카오"]];
@@ -432,9 +433,10 @@ const saveSeen = () => { try { localStorage.setItem(seenKey, JSON.stringify(seen
 function tick() {
   const k = kst(Date.now()), wd = "일월화수목금토"[k.getUTCDay()];
   $("clock").textContent = (k.getUTCMonth() + 1) + "월 " + k.getUTCDate() + "일(" + wd + ") " + k.toISOString().slice(11, 19);
-  if (lastOk) { const s = Math.round((Date.now() - lastOk) / 1000); $("upd").innerHTML = "방문 갱신 <b>" + (s < 5 ? "방금" : s + "초 전") + "</b>"; $("dot").classList.toggle("off", s > 60); }
+  const rj = back && Date.now() - back < 20000;   // 2.8 돌아온 뒤 20초 안
+  if (lastOk) { const s = Math.round((Date.now() - lastOk) / 1000); $("upd").innerHTML = rj && lastOk < back ? "방문 <b>새로 받는 중</b>" : "방문 갱신 <b>" + (s < 5 ? "방금" : s + "초 전") + "</b>"; $("dot").classList.toggle("off", s > 60 && !(rj && lastOk < back)); }
   const o = AM && AM.ord && AM.ord.ok ? AM.ord : null;
-  $("srcN").innerHTML = o ? "매출 아임웹 기준 <b>" + ago(o.at) + "</b>" + (o.hold === "paying" ? " · 손님 결제 중" : "") : AM ? "매출 서버 기록 기준" : "매출 불러오는 중";
+  $("srcN").innerHTML = rj && AM && srvOk < back ? "매출 <b>새로 받는 중</b>" : o ? "매출 아임웹 기준 <b>" + ago(o.at) + "</b>" + (o.hold === "paying" ? " · 손님 결제 중" : "") : AM ? "매출 서버 기록 기준" : "매출 불러오는 중";
 }
 setInterval(tick, 1000); tick();
 
@@ -787,7 +789,7 @@ function render() {
     const S = BY[e.s] || { n: e.s, c: "#8a93a6" }, k = e.t + "|" + e.s + "|" + e.p, nw = !seenV[k] && now - T0 > 15000; seenV[k] = 1;
     return "<li" + (nw ? ' class="new"' : "") + '><span class="t tnum">' + hhmm(e.t) + '</span><span class="n"><span class="chip" style="font-size:13px"><i style="background:' + S.c + '"></i>' + esc(S.n) + "</span><span>" + esc(pageName(e.p)) + '</span></span><span class="src">' + esc(srcName(e.r)) + (e.f ? "<b>처음</b>" : "") + "</span></li>";
   }).join("") || '<li class="empty">아직 오늘 들어온 사람이 없습니다</li>';
-  $("foot").innerHTML = "결제 · 매출은 성균관컨설팅 아임웹 상점의 실제 결제 주문입니다(입금 대기는 뺌, 20초마다 확인, 손님이 결제하는 중에는 잠시 앞 값). 결제 뒤 취소 · 환불된 주문은 결제 줄과 환불 줄(-금액)로 따로 보이고 매출에서 환불 금액만큼 빠집니다(부분 환불은 환불한 금액만, 건수는 결제만 셈). 무료 검사 · 맛보기는 AIMarker · 카피휴먼 서버가 센 사람 수(같은 브라우저는 6시간에 한 번)입니다. 방문은 사이트마다 따로 셉니다(같은 사람이 두 사이트에 오면 두 번). 11월 27일은 9시 15분부터 셌고 성균관컨설팅 · 논문AI 는 11시쯤, 한국AI윤리위원회는 11시 35분쯤부터 셌습니다(28일부터는 모두 0시부터). 지금 접속은 화면을 보고 있는 사람(보는 동안 30초마다 신호, 1분 15초 안에 신호가 온 사람. 다른 탭 · 앱으로 넘어가면 30초 뒤에 빠지므로, 같은 휴대폰으로 사이트를 보다 현황판으로 넘어와도 30초 동안은 보임)이고, 0명인 사이트 옆 시간은 마지막으로 들어온 때입니다. 방금 들어온 사람은 수집기가 받은 최근 40명(브라우저 번호 없이 사이트 · 페이지 · 들어온 곳만)입니다. 성균관컨설팅 방문은 아임웹 통계와 세는 방법이 다릅니다. 아임웹 홈 화면의 방문자는 아임웹 안내로는 IP 기준이라 더 크게 나오고, 같은 아임웹의 유입 경로 분석 방문자 수는 그보다 적습니다(11월 26일: 홈 75명 · 유입 경로 분석 59명). 현황판은 검색 로봇 · 관리자 화면 · 디자인 모드를 빼고 브라우저마다 하루 한 번 세서 유입 경로 분석 숫자에 더 가깝습니다. 누적 매출은 11월 27일 전까지의 매출을 시작 금액으로 두고, 11월 27일부터 날마다 아임웹 실제 결제(오늘 매출과 같은 규칙)를 더한 값입니다. 순이익은 누적 매출에서 20%를 뺀 금액입니다. 오늘 목표는 오늘을 뺀 최근 30일의 하루 평균 매출(같은 아임웹 실제 결제 기준)을 100%로 둔 것이고, 100%를 넘으면 막대가 금색, 200%(평균의 2배)를 넘으면 분홍, 300%를 넘으면 보라로 바뀌고, 안쪽 막대는 다음 100%까지 채운 만큼입니다(날마다 칸과 최근 30일 매출 막대도 같은 색). 최근 30일 매출의 이번 달 예상은 이번 달 누적에 남은 날 × 30일 평균을 더한 값입니다. 입금 대기는 어제 · 오늘 주문 가운데 가상계좌 · 무통장 입금을 기다리는 주문이고 매출에는 세지 않습니다(입금이 확인되면 그 주문을 낸 날 매출에 더해짐). 하루는 한국 시간 0시부터 다음 날 0시 전까지입니다.";
+  $("foot").innerHTML = "결제 · 매출은 성균관컨설팅 아임웹 상점의 실제 결제 주문입니다(입금 대기는 뺌, 20초마다 확인, 손님이 결제하는 중에는 잠시 앞 값). 결제 뒤 취소 · 환불된 주문은 결제 줄과 환불 줄(-금액)로 따로 보이고 매출에서 환불 금액만큼 빠집니다(부분 환불은 환불한 금액만, 건수는 결제만 셈). 무료 검사 · 맛보기는 AIMarker · 카피휴먼 서버가 센 사람 수(같은 브라우저는 6시간에 한 번)입니다. 방문은 사이트마다 따로 셉니다(같은 사람이 두 사이트에 오면 두 번). 11월 27일은 9시 15분부터 셌고 성균관컨설팅 · 논문AI 는 11시쯤, 한국AI윤리위원회는 11시 35분쯤부터 셌습니다(28일부터는 모두 0시부터). 지금 접속은 화면을 보고 있는 사람(보는 동안 30초마다 신호, 1분 15초 안에 신호가 온 사람. 다른 탭 · 앱으로 넘어가면 30초 뒤에 빠지므로, 같은 휴대폰으로 사이트를 보다 현황판으로 넘어와도 30초 동안은 보임)이고, 0명인 사이트 옆 시간은 마지막으로 들어온 때입니다. 방금 들어온 사람은 수집기가 받은 최근 40명(브라우저 번호 없이 사이트 · 페이지 · 들어온 곳만)입니다. 성균관컨설팅 방문은 아임웹 통계와 세는 방법이 다릅니다. 아임웹 홈 화면의 방문자는 아임웹 안내로는 IP 기준이라 더 크게 나오고, 같은 아임웹의 유입 경로 분석 방문자 수는 그보다 적습니다(11월 26일: 홈 75명 · 유입 경로 분석 59명). 현황판은 검색 로봇 · 관리자 화면 · 디자인 모드를 빼고 브라우저마다 하루 한 번 세서 유입 경로 분석 숫자에 더 가깝습니다. 누적 매출은 11월 27일 전까지의 매출을 시작 금액으로 두고, 11월 27일부터 날마다 아임웹 실제 결제(오늘 매출과 같은 규칙)를 더한 값입니다. 순이익은 누적 매출에서 20%를 뺀 금액입니다. 오늘 목표는 오늘을 뺀 최근 30일의 하루 평균 매출(같은 아임웹 실제 결제 기준)을 100%로 둔 것이고, 100%를 넘으면 막대가 금색, 200%(평균의 2배)를 넘으면 분홍, 300%를 넘으면 보라로 바뀌고, 안쪽 막대는 다음 100%까지 채운 만큼입니다(날마다 칸과 최근 30일 매출 막대도 같은 색). 최근 30일 매출의 이번 달 예상은 이번 달 누적에 남은 날 × 30일 평균을 더한 값입니다. 입금 대기는 어제 · 오늘 주문 가운데 가상계좌 · 무통장 입금을 기다리는 주문이고 매출에는 세지 않습니다(입금이 확인되면 그 주문을 낸 날 매출에 더해짐). 하루는 한국 시간 0시부터 다음 날 0시 전까지입니다. 현황판은 보는 동안 방문 5초 · 매출 10초마다, 다른 탭 · 다른 앱으로 가려진 동안에는 방문 1분 · 매출 2분마다 새로 받고, 다시 보면 바로 새로 받습니다(휴대폰은 화면이 꺼지거나 다른 앱으로 가면 브라우저가 페이지를 멈춰, 돌아온 순간 받습니다).";
   /* 새 결제 축하 */
   const fresh = M.todayEv.filter(e => !seen[e.id]);
   fresh.forEach(e => { seen[e.id] = 1; });
@@ -908,9 +910,9 @@ $("lockF").addEventListener("submit", ev => { ev.preventDefault(); const v = $("
 let lvBusy = 0, srvBusy = {};   // 2.7 앞 물음이 아직 안 끝났으면 겹쳐 보내지 않음(20초 넘게 걸리면 새로)
 function pollLv(force) {
   if (!KEY) { lock(); return; }
-  if (document.hidden && !force) return;
+  if (document.hidden && !force && Date.now() - lvAt < 60000) return;   // 2.8 가려진 동안(다른 탭 · 앱)에는 1분에 한 번
   if (!force && lvBusy && Date.now() - lvBusy < 20000) return;
-  lvBusy = Date.now();
+  lvBusy = lvAt = Date.now();
   fetch(LVU + "?a=d&k=" + encodeURIComponent(KEY), { cache: "no-store" }).then(r => r.json()).then(d => {
     if (!d || !d.ok) { try { localStorage.removeItem("lv_key"); } catch (e) {} KEY = ""; lock("열쇠가 맞지 않습니다."); return; }
     $("lock").hidden = true; $("app").hidden = false; $("pwBtn").hidden = false;
@@ -919,15 +921,17 @@ function pollLv(force) {
   }).catch(() => { $("dot").classList.add("off"); }).finally(() => { lvBusy = 0; });
 }
 function pollSrv() {
-  if (document.hidden || !CFG) return;
+  if (!CFG) return;
+  if (document.hidden && Date.now() - srvAt < 120000) return;   // 2.8 가려진 동안에는 2분에 한 번(아임웹 읽기를 아낌)
+  srvAt = Date.now();
   [["am", CFG.am], ["ch", CFG.ch]].forEach(([n, u]) => {
     if (!u) return;
     if (srvBusy[n] && Date.now() - srvBusy[n] < 20000) return;
     srvBusy[n] = Date.now();
-    fetch(u, { method: "POST", body: JSON.stringify({ action: "am.dash", k: KEY, _o: "dash" }) }).then(r => r.json()).then(d => { if (d && d.ok) { if (n === "am") AM = d; else CH = d; render(); } }).catch(() => {}).finally(() => { srvBusy[n] = 0; });
+    fetch(u, { method: "POST", body: JSON.stringify({ action: "am.dash", k: KEY, _o: "dash" }) }).then(r => r.json()).then(d => { if (d && d.ok) { if (n === "am") { AM = d; srvOk = Date.now(); } else CH = d; render(); } }).catch(() => {}).finally(() => { srvBusy[n] = 0; });
   });
 }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollLv(); pollSrv(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { back = Date.now(); pollLv(); pollSrv(); tick(); } });   // 2.8 돌아오면 바로 새로 받고, 받기 전까지는 '새로 받는 중'
 let rsT = 0; addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { if (CFG) render(); }, 200); });
 pollLv(); setInterval(pollLv, 5000); setInterval(pollSrv, 10000);   // 2.7(대표 12.05 13:35 '갱신속도 개선'): 방문 10초 → 5초, 매출 30초 → 10초(서버 현황판 1.5.5 가 아임웹 주문을 20초마다 읽음)
 }
