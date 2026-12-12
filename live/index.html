@@ -444,7 +444,7 @@ setInterval(tick, 1000); tick();
 function prodOf(n) {
   n = String(n || "");
   if (/AIEP|윤리전문가/.test(n)) return "AI윤리전문가(AIEP)";
-  if (/문서\s?빌드업|빌드업|BUILDUP|합불/i.test(n)) return "문서빌드업";   // 2026.12.12 합불 → 문서빌드업(12.07 이름 바꿈). 상품 이름에 '논문'이 들어가도 여기서 먼저
+  if (/문서\s?빌드업|빌드업|BUILDUP|합불/i.test(n)) return "빌드업";   // 2026.12.12 18:30 문서빌드업 → 빌드업(브랜드 이름). 10:1x 합불 → 문서빌드업(12.07 이름 바꿈). 상품 이름에 '논문'이 들어가도 여기서 먼저
   if (/논문/.test(n)) return "논문 서비스";
   const t = /맥스/.test(n) ? "맥스" : /프로/.test(n) ? "프로" : /플러스/.test(n) ? "플러스" : /라이트/.test(n) ? "라이트" : "";
   if (t) return "토큰 " + t;
