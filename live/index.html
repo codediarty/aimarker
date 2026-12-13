@@ -183,6 +183,24 @@ main{padding:18px 0 40px}
 .gc.t3 .gfill{background:linear-gradient(90deg,var(--t3a),var(--t3b));box-shadow:0 0 18px color-mix(in srgb,var(--t3b) 60%,transparent)}
 .gc.t3 .glap{background:linear-gradient(90deg,var(--t4a),var(--t4b));box-shadow:0 0 12px color-mix(in srgb,var(--t4b) 65%,transparent)}
 .gc.t3 .gpop,.gc.t3 .mid{color:var(--t3T)}
+/* 2.9(대표 12.13 11:36 '400% 500%도 색상이 표기되어야지 어제도 보라색이아니라'): 400% 하늘 · 500% 무지개.
+   300% 안쪽 막대(400%까지)는 전부터 하늘이라 400% 색으로 그대로 쓰고, 400% 안쪽 막대(500%까지)는 무지개, 500% 안쪽 막대(600%까지)는 흰빛 */
+:root{--t4T:#1971c2;--t5T:#e8590c;--t5h:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffd43b,#69db7c,#4dabf7,#9775fa);--t5v:linear-gradient(#ff6b6b,#ffa94d,#ffd43b,#69db7c,#4dabf7,#9775fa)}
+@media (prefers-color-scheme:dark){:root{--t4T:#74c0fc;--t5T:#ffa94d}}
+.gdays i.t4,.gdays i.now.t4{background:linear-gradient(var(--t4a),var(--t4b));box-shadow:0 0 6px color-mix(in srgb,var(--t4b) 60%,transparent)}
+.gdays i.t5,.gdays i.now.t5{background:var(--t5v);box-shadow:0 0 7px color-mix(in srgb,#9775fa 60%,transparent)}
+.gc.t4{border-color:color-mix(in srgb,var(--t4b) 65%,var(--line));box-shadow:var(--shadow),0 0 0 1px color-mix(in srgb,var(--t4b) 35%,transparent),0 12px 44px color-mix(in srgb,var(--t4b) 30%,transparent)}
+.gc.t4 .gst{color:#073b5c;background:linear-gradient(90deg,var(--t4a),var(--t4b))}
+.gc.t4 .gfill{background:linear-gradient(90deg,var(--t4a),var(--t4b));box-shadow:0 0 18px color-mix(in srgb,var(--t4b) 60%,transparent)}
+.gc.t4 .glap{background:var(--t5h);box-shadow:0 0 12px color-mix(in srgb,#9775fa 60%,transparent)}
+.gc.t4 .gtxt{color:#06314f;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.gc.t4 .gpop,.gc.t4 .mid{color:var(--t4T)}
+.gc.t5{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--t5h) border-box;box-shadow:var(--shadow),0 0 0 1px color-mix(in srgb,#9775fa 30%,transparent),0 12px 48px color-mix(in srgb,#9775fa 28%,transparent),0 0 32px color-mix(in srgb,#ff6b6b 16%,transparent)}
+.gc.t5 .gst{color:#fff;background:var(--t5h);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.gc.t5 .gfill{background:var(--t5h);box-shadow:0 0 20px color-mix(in srgb,#9775fa 55%,transparent)}
+.gc.t5 .glap{background:linear-gradient(90deg,#fff,#fff3bf);box-shadow:0 0 12px rgba(255,255,255,.85)}
+.gc.t5 .gtxt{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.gc.t5 .gpop,.gc.t5 .mid{color:var(--t5T)}
 .gtl{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;font-size:11.5px;color:var(--faint);margin-top:6px}
 .gtl span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .gtl b{color:var(--ink);font-weight:750}
@@ -192,6 +210,8 @@ main{padding:18px 0 40px}
 .tc.t1{background:linear-gradient(var(--gold2),var(--gold))}
 .tc.t2{background:linear-gradient(var(--t2a),var(--t2b))}
 .tc.t3{background:linear-gradient(var(--t3a),var(--t3b))}
+.tc.t4{background:linear-gradient(var(--t4a),var(--t4b))}
+.tc.t5{background:var(--t5v)}
 .tc.gl{height:0;border-radius:0;background:none;border-top:2px dashed var(--gold);width:14px}
 /* 입금 대기(서버 AM현황 1.5.3): 매출에는 안 세고 따로 */
 .wt{margin-top:4px}
@@ -289,6 +309,12 @@ footer{color:var(--faint);font-size:12.5px;padding:18px 0 34px;line-height:1.75}
 .toast.t3 .k{color:var(--t3T);font-size:18px}
 .toast.o2 .tgb i{background:linear-gradient(90deg,var(--t2a),var(--t2b))}
 .toast.o3 .tgb i{background:linear-gradient(90deg,var(--t3a),var(--t3b))}
+.toast.t4{border-color:var(--t4b);box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 64px color-mix(in srgb,var(--t4b) 45%,transparent)}
+.toast.t4 .k{color:var(--t4T);font-size:18px}
+.toast.t5{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,var(--t5h) border-box;box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 72px color-mix(in srgb,#9775fa 45%,transparent)}
+.toast.t5 .k{color:var(--t5T);font-size:19px}
+.toast.o4 .tgb i{background:linear-gradient(90deg,var(--t4a),var(--t4b))}
+.toast.o5 .tgb i{background:var(--t5h)}
 .lock{max-width:420px;width:calc(100% - 32px);margin:12vh auto;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;text-align:center}
 .lock h1{font-size:22px;margin:0 0 6px}.lock p{color:var(--sub);margin:0 0 16px;font-size:14px}
 .lock input{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin-bottom:10px}
@@ -370,7 +396,7 @@ footer{color:var(--faint);font-size:12.5px;padding:18px 0 34px;line-height:1.75}
     </div>
   </section>
   <section class="card" id="dlyC" style="margin-top:14px">
-    <h2>최근 30일 매출 <span class="note">막대 색은 그날 매출이 오늘 목표(30일 평균)의 몇 %인지 · 막대에 마우스를 올리면 금액</span></h2>
+    <h2>최근 30일 매출 <span class="note">막대 색은 그날 매출이 그날 목표(그날 앞 30일 평균)의 몇 %인지 · 막대에 마우스를 올리면 금액</span></h2>
     <div class="dsum" id="dSum"></div>
     <div class="chart dly" id="dly"></div>
     <div class="legend" id="dLg" style="flex-wrap:wrap;margin-top:8px"></div>
@@ -516,15 +542,22 @@ let GL = null;   // { goal, n, days, hit, best } 지난 그림의 목표(결제 
 const wdOf = d => "일월화수목금토"[new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6)).getDay()], mdOf = d => +d.slice(4, 6) + "/" + +d.slice(6);
 function goalOf() {
   const H = AM && Array.isArray(AM.hist) ? AM.hist : [], today = dayKey(Date.now()).replace(/-/g, "");
-  const days = H.filter(x => x && x.d < today).slice(-30), known = days.filter(x => typeof x.w === "number");
-  if (known.length < 3) return null;   // 지난 날이 너무 적으면 목표를 세우지 않음
-  const goal = Math.max(1, Math.round(known.reduce((a, x) => a + x.w, 0) / known.length));
-  return { goal, n: known.length, miss: days.length - known.length, days, hit: known.filter(x => x.w >= goal).length, best: known.reduce((m, x) => (x.w > m.w ? x : m), known[0]),
-    h2: known.filter(x => x.w >= goal * 2).length, h3: known.filter(x => x.w >= goal * 3).length };   // 2.5 200% · 300% 넘긴 날
+  const days0 = H.filter(x => x && x.d < today).slice(-30), known0 = days0.filter(x => typeof x.w === "number");
+  if (known0.length < 3) return null;   // 지난 날이 너무 적으면 목표를 세우지 않음
+  const goal = Math.max(1, Math.round(known0.reduce((a, x) => a + x.w, 0) / known0.length));
+  /* 2.9(대표 12.13 '어제도 보라색이 아니라'): 지난 날은 그날 목표(그날 앞 30일 하루 평균 = 그날 현황판이 쓰던 목표)와 견줌.
+     서버(AM현황 1.6.2)가 창 앞 30일(pre)도 줌. pre 가 없거나 그날 앞 날이 7일보다 적으면 전처럼 오늘 목표와 견줌 */
+  const P = AM && Array.isArray(AM.pre) ? AM.pre : [], seq = [], at = Object.create(null);
+  P.concat(H).forEach(x => { if (x && x.d && x.d < today && !(x.d in at)) { at[x.d] = 1; seq.push(x); } });
+  seq.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0)); seq.forEach((x, i) => { at[x.d] = i; });
+  const gOf = d => { if (!P.length) return 0; const j = at[d], pr = seq.slice(Math.max(0, j - 30), j).filter(x => typeof x.w === "number"); return pr.length >= 7 ? Math.max(1, Math.round(pr.reduce((a, x) => a + x.w, 0) / pr.length)) : 0; };
+  const days = days0.map(x => { const g = gOf(x.d); return Object.assign({}, x, { g: g || goal, own: !!g }); }), known = days.filter(x => typeof x.w === "number"), hN = k => known.filter(x => x.w >= x.g * k).length;
+  return { goal, n: known.length, miss: days.length - known.length, days, hit: hN(1), best: known.reduce((m, x) => (x.w > m.w ? x : m), known[0]),
+    h2: hN(2), h3: hN(3), h4: hN(4), h5: hN(5), own: days.some(x => x.own) };   // 2.5 200% · 300%, 2.9 400% · 500% 넘긴 날(그날 목표 기준)
 }
-const tierOf = r => (r >= 3 ? 3 : r >= 2 ? 2 : r >= 1 ? 1 : 0);   // 2.5 목표의 100% · 200% · 300%
-const lapOf = r => (r >= 1 ? Math.min(1, r - Math.min(3, Math.floor(r))) : Math.max(0, r));   // 다음 100%까지 채운 만큼(300% 넘으면 400%까지)
-const TIERN = ["", "100%", "200%", "300%"];
+const tierOf = r => (r >= 5 ? 5 : r >= 4 ? 4 : r >= 3 ? 3 : r >= 2 ? 2 : r >= 1 ? 1 : 0);   // 2.5 목표의 100% · 200% · 300%, 2.9 400% · 500%
+const lapOf = r => (r >= 1 ? Math.min(1, r - Math.min(5, Math.floor(r))) : Math.max(0, r));   // 다음 100%까지 채운 만큼(500% 넘으면 600%까지)
+const TIERN = ["", "100%", "200%", "300%", "400%", "500%"], TCN = ["", "금색", "분홍", "보라", "하늘", "무지개"];   // 2.9 단계 이름 · 색 이름
 function goalDraw(M) {
   const T = M.T, now = Date.now(), G = goalOf(), card = $("gc"), bar = $("gBar"), fill = $("gFill"), lap = $("gLap"), txt = $("gTxt");
   const prevW = GL && GL.w != null ? GL.w : null;
@@ -537,8 +570,8 @@ function goalDraw(M) {
     $("gS").textContent = "지난 날 매출을 아임웹에서 불러오는 중"; fill.style.width = "0"; lap.style.width = "0"; txt.textContent = ""; $("gGoal").textContent = "목표"; $("gLeft").innerHTML = "&nbsp;";
     $("gHit").textContent = ""; $("gDays").innerHTML = ""; $("gTl").innerHTML = ""; return;
   }
-  const p = T.w / G.goal, done = p >= 1, fp = Math.min(1, p), tr = tierOf(p), L0 = tr ? Math.min(3, Math.floor(p)) : 0;
-  card.classList.toggle("done", done); card.classList.toggle("t2", tr === 2); card.classList.toggle("t3", tr >= 3);
+  const p = T.w / G.goal, done = p >= 1, fp = Math.min(1, p), tr = tierOf(p), L0 = tr ? Math.min(5, Math.floor(p)) : 0;
+  card.classList.toggle("done", done); [2, 3, 4, 5].forEach(k => card.classList.toggle("t" + k, tr === k));
   $("gTag").textContent = G.n + "일 평균 기준";
   $("gTag").title = (G.days[0] ? mdOf(G.days[0].d) : "") + " ~ " + (G.days.length ? mdOf(G.days[G.days.length - 1].d) : "") + " 하루 평균 " + won(G.goal) + "원(오늘 뺌" + (G.miss ? ", " + G.miss + "일은 아임웹에서 확인 중" : "") + ")";
   countTo("gP", Math.round(p * 100), v => v + "<small>%</small>");
@@ -550,28 +583,29 @@ function goalDraw(M) {
   txt.textContent = pct(p); txt.classList.toggle("out", fp < 0.22); txt.style.left = (fp * 100).toFixed(2) + "%";
   bar.setAttribute("aria-valuenow", Math.round(p * 100)); bar.setAttribute("aria-valuemax", Math.max(100, Math.round(p * 100)));
   bar.setAttribute("aria-valuetext", "오늘 " + won(T.w) + "원, 목표 " + won(G.goal) + "원의 " + pct(p));
-  bar.title = "목표(최근 " + G.n + "일 하루 평균) " + won(G.goal) + "원의 " + pct(p) + (p > 1 ? " · 큰 막대 색은 넘은 단계(금색 100% · 분홍 200% · 보라 300%), 안쪽 막대는 " + (L0 + 1) * 100 + "%까지 채운 만큼" : "");
+  bar.title = "목표(최근 " + G.n + "일 하루 평균) " + won(G.goal) + "원의 " + pct(p) + (p > 1 ? " · 큰 막대 색은 넘은 단계(금색 100% · 분홍 200% · 보라 300% · 하늘 400% · 무지개 500%), 안쪽 막대는 " + (L0 + 1) * 100 + "%까지 채운 만큼" : "");
   $("gS0").textContent = L0 ? L0 * 100 + "%" : "0"; $("gS1").textContent = (L0 * 100 + 50) + "%";
   $("gGoal").innerHTML = L0 ? (L0 + 1) * 100 + "% = 평균의 " + (L0 + 1) + "배" : "100% = " + G.n + "일 평균";
   const aov = T.pay ? T.w / T.pay : (M.T.payY ? M.T.wY / M.T.payY : 0), left = G.goal - T.w;
   $("gLeft").innerHTML = !done ? "목표까지 <b>" + won(left) + "원</b>" + (aov ? ' · <span title="오늘 객단가 ' + won(aov) + '원으로 셈">약 <b>' + Math.max(1, Math.ceil(left / aov)) + "건</b> 더</span>" : "")
     : "목표보다 <b>+" + won(-left) + "원</b>" + (p < 2 ? ' · <span title="평균의 2배 ' + won(G.goal * 2) + '원까지 ' + won(G.goal * 2 - T.w) + '원">2배까지 <b>' + shortWon(G.goal * 2 - T.w) + "원</b></span>"
-      : p < 3 ? ' · 평균의 2배 넘음 · <span title="평균의 3배 ' + won(G.goal * 3) + '원까지 ' + won(G.goal * 3 - T.w) + '원">3배까지 <b>' + shortWon(G.goal * 3 - T.w) + "원</b></span>" : " · 평균의 3배 넘음");
+      : p < 5 ? " · 평균의 " + Math.floor(p) + '배 넘음 · <span title="평균의 ' + (Math.floor(p) + 1) + "배 " + won(G.goal * (Math.floor(p) + 1)) + "원까지 " + won(G.goal * (Math.floor(p) + 1) - T.w) + '원">' + (Math.floor(p) + 1) + "배까지 <b>" + shortWon(G.goal * (Math.floor(p) + 1) - T.w) + "원</b></span>" : " · 평균의 5배 넘음");   // 2.9 3배 · 4배 · 5배까지
   $("gDl").textContent = G.n + "일 중 목표 넘긴 날";
   $("gHit").textContent = G.hit + "일";
   $("gHit").title = G.best ? "가장 많이 판 날 " + mdOf(G.best.d) + "(" + wdOf(G.best.d) + ") " + won(G.best.w) + "원" : "";
-  const cells = G.days.map(x => { const r = typeof x.w === "number" ? x.w / G.goal : null, t = r === null ? 0 : tierOf(r);
-    return '<i class="' + (r === null ? "nul" : t ? "on t" + t : "") + '" title="' + mdOf(x.d) + "(" + wdOf(x.d) + ") " + (r === null ? "아임웹에서 확인 중" : won(x.w) + "원 · 목표의 " + pct(r) + (t >= 2 ? " · 평균의 " + t + "배 넘음" : "")) + '"></i>'; });
+  const cells = G.days.map(x => { const r = typeof x.w === "number" ? x.w / x.g : null, t = r === null ? 0 : tierOf(r);   // 2.9 지난 날은 그날 목표와 견줌
+    return '<i class="' + (r === null ? "nul" : t ? "on t" + t : "") + '" title="' + mdOf(x.d) + "(" + wdOf(x.d) + ") " + (r === null ? "아임웹에서 확인 중" : won(x.w) + "원 · " + (x.own ? "그날 목표 " + won(x.g) + "원의 " : "목표의 ") + pct(r) + (t >= 2 ? " · 평균의 " + t + "배 넘음" : "")) + '"></i>'; });
   cells.push('<i class="now' + (done ? " on t" + tr : "") + '" style="--h:' + (fp * 100).toFixed(0) + '%" title="오늘 ' + won(T.w) + "원 · 목표의 " + pct(p) + (tr >= 2 ? " · 평균의 " + tr + "배 넘음" : "") + '"></i>');
   $("gDays").style.gridTemplateColumns = "repeat(" + cells.length + ",minmax(0,1fr))";
   $("gDays").innerHTML = cells.join("");
   {   // 2.5 색 뜻 · 200% · 300% 넘긴 날 수 · 연속 달성 · 오늘 순위
-    let st = 0; for (let i = G.days.length - 1; i >= 0; i--) { const x = G.days[i]; if (typeof x.w === "number" && x.w >= G.goal) st++; else break; }
+    let st = 0; for (let i = G.days.length - 1; i >= 0; i--) { const x = G.days[i]; if (typeof x.w === "number" && x.w >= x.g) st++; else break; }
     const known = G.days.filter(x => typeof x.w === "number"), rank = 1 + known.filter(x => x.w > T.w).length, streak = st + (done ? 1 : 0);
     const rk = T.w > 0 ? (rank === 1 ? '<span class="rk top" title="최근 ' + (known.length + 1) + '일(오늘 포함) 가운데 가장 많이 판 날">오늘이 ' + (known.length + 1) + "일 중 최고</span>"
       : '<span class="rk" title="최근 ' + (known.length + 1) + '일(오늘 포함) 가운데 매출 순위">오늘 ' + (known.length + 1) + "일 중 " + rank + "위</span>") : "";
     const sk = streak >= 2 ? '<span title="목표(100%)를 넘긴 날이 이어진 수' + (done ? "(오늘 포함)" : "(어제까지)") + '"><b>' + streak + "일</b> 연속" + (done ? "" : "(어제까지)") + "</span>" : "";
-    $("gTl").innerHTML = '<span title="목표의 100%를 넘긴 날(금색)"><i class="tc t1"></i>100%+</span><span title="목표의 200%(평균의 2배)를 넘긴 날(분홍)"><i class="tc t2"></i>200%+ <b>' + G.h2 + '일</b></span><span title="목표의 300%(평균의 3배)를 넘긴 날(보라)"><i class="tc t3"></i>300%+ <b>' + G.h3 + "일</b></span>" + sk + rk;
+    const gw0 = G.own ? "그날 목표" : "목표";   // 2.9 400% 하늘 · 500% 무지개도
+    $("gTl").innerHTML = '<span title="' + gw0 + '의 100%를 넘긴 날(금색)"><i class="tc t1"></i>100%+</span>' + [2, 3, 4, 5].map(k => '<span title="' + gw0 + "의 " + k * 100 + "%(평균의 " + k + "배)를 넘긴 날(" + TCN[k] + ')"><i class="tc t' + k + '"></i>' + k * 100 + "%+ <b>" + G["h" + k] + "일</b></span>").join("") + sk + rk;
   }
   if (prevW != null && T.w > prevW && now - T0 > 15000 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {   // 막대 끝에서 '+금액'이 떠오름
     const el = document.createElement("span"); el.className = "gpop tnum"; el.textContent = "+" + won(T.w - prevW) + "원";
@@ -624,7 +658,7 @@ function mixDraw(M) {
   $("mix").innerHTML = segs.map(x => '<i style="flex:' + x.w + " 1 0;background:" + x.c + '" title="' + tt(x) + '"></i>').join("");
   $("mixS").innerHTML = segs.map(x => '<li title="' + tt(x) + '"><i style="background:' + x.c + '"></i><span>' + esc(x.n) + '</span><b class="tnum">' + shortWon(x.w) + "원</b><em>" + pct(x.w / tot) + "</em></li>").join("");
 }
-/* ---------- 2.5 최근 30일 매출(막대 색 = 오늘 목표의 100% 금색 · 200% 분홍 · 300% 보라, 오늘 막대는 점선 테두리) ---------- */
+/* ---------- 2.5 최근 30일 매출(막대 색 = 목표의 100% 금색 · 200% 분홍 · 300% 보라, 2.9 400% 하늘 · 500% 무지개, 지난 날은 그날 목표와 견줌. 오늘 막대는 점선 테두리) ---------- */
 function dayDraw(M) {
   const el = $("dly"), G = GL, T = M.T, now = Date.now(), today = dayKey(now).replace(/-/g, "");
   if (!G) { el.innerHTML = '<div class="empty">지난 날 매출을 아임웹에서 불러오는 중</div>'; $("dSum").innerHTML = ""; $("dLg").innerHTML = ""; return; }
@@ -632,23 +666,26 @@ function dayDraw(M) {
   const W = Math.max(300, Math.round(el.clientWidth || 720)), H = Math.round(Math.min(250, Math.max(170, W * 0.22))), padL = 46, padB = 24, padT = 16, padR = W < 560 ? 2 : 84, gw = (W - padL - padR) / n, X1 = W - padR;   // 넓은 화면은 오른쪽 여백에 선 이름
   const mx = Math.max(1, G.goal * 1.12, ...days.map(x => (typeof x.w === "number" ? x.w : 0)));
   const step = niceStep(mx), top = Math.ceil(mx / step) * step, y = v => padT + (H - padT - padB) * (1 - v / top), every = W < 520 ? 7 : W < 900 ? 5 : 3;
-  let g = "<defs>" + [[1, "var(--gold2)", "var(--gold)"], [2, "var(--t2a)", "var(--t2b)"], [3, "var(--t3a)", "var(--t3b)"]].map(([k, a, b]) => '<linearGradient id="dT' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>').join("") + "</defs>";
+  let g = "<defs>" + [[1, "var(--gold2)", "var(--gold)"], [2, "var(--t2a)", "var(--t2b)"], [3, "var(--t3a)", "var(--t3b)"], [4, "var(--t4a)", "var(--t4b)"]].map(([k, a, b]) => '<linearGradient id="dT' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>').join("") +
+    '<linearGradient id="dT5" x1="0" y1="0" x2="0" y2="1">' + ["#ff6b6b", "#ffa94d", "#ffd43b", "#69db7c", "#4dabf7", "#9775fa"].map((c, i, a) => '<stop offset="' + (i / (a.length - 1)).toFixed(2) + '" stop-color="' + c + '"/>').join("") + "</linearGradient>" +
+    '<clipPath id="dClip"><rect x="' + padL + '" y="' + padT + '" width="' + (X1 - padL) + '" height="' + (H - padT - padB) + '"/></clipPath></defs>';   // 2.9 400% · 500% 색, 목표선은 그림 칸 안에서만
   for (let v = 0; v <= top; v += step) g += '<line class="gl" x1="' + padL + '" x2="' + X1 + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text class="ax" x="' + (padL - 6) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + shortWon(v) + "</text>";
   days.forEach((x, i) => {
     const bw = Math.max(3, Math.min(26, gw * 0.7)), bx = padL + gw * i + (gw - bw) / 2;
     if (typeof x.w !== "number") g += '<rect x="' + bx + '" y="' + (H - padB - 10) + '" width="' + bw + '" height="10" rx="2" fill="none" stroke="var(--faint)" stroke-dasharray="2 2"/>';
-    else if (x.w > 0) { const t = tierOf(x.w / G.goal), yy = y(x.w), h = Math.max(1, H - padB - yy);
+    else if (x.w > 0) { const t = tierOf(x.w / (x.now ? G.goal : x.g)), yy = y(x.w), h = Math.max(1, H - padB - yy);
       g += '<path d="' + roundTop(bx, yy, bw, h, Math.min(4, bw / 2)) + '" fill="' + (t ? "url(#dT" + t + ")" : "var(--gray)") + '"' + (x.now ? ' stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2"' : "") + "/>"; }
     const lab = x.now ? "오늘" : i % every === 0 && n - 1 - i >= Math.ceil(every / 2) ? mdOf(x.d) : "";
     if (lab) g += '<text class="ax" x="' + (padL + gw * (i + 0.5)).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle"' + (x.now ? ' style="fill:var(--ink);font-weight:700"' : "") + ">" + lab + "</text>";
     g += '<rect x="' + (padL + gw * i).toFixed(1) + '" y="' + padT + '" width="' + gw.toFixed(1) + '" height="' + (H - padT - padB) + '" fill="transparent" data-i="' + i + '"/>';
   });
-  [1, 2, 3].forEach(k => { const v = G.goal * k; if (v > top) return; const yy = y(v).toFixed(1);
-    g += '<line x1="' + padL + '" x2="' + X1 + '" y1="' + yy + '" y2="' + yy + '" stroke="' + (k === 1 ? "var(--gold)" : "var(--t" + k + "b)") + '" stroke-width="' + (k === 1 ? 1.5 : 1.3) + '" stroke-dasharray="' + (k === 1 ? "5 5" : "2 4") + '" pointer-events="none"/>' +
-      '<text class="lbl" x="' + (padR > 40 ? X1 + 6 : X1 - 2) + '" y="' + (padR > 40 ? +yy + 4 : yy - 5) + '" text-anchor="' + (padR > 40 ? "start" : "end") + '" fill="' + (k === 1 ? "var(--goldT)" : "var(--t" + k + "T)") + '" stroke="var(--card)" stroke-width="3" paint-order="stroke" pointer-events="none">' + (k === 1 ? "목표 " : k * 100 + "% ") + shortWon(v) + "원</text>"; });
+  const gs = days.map(x => (x.now ? G.goal : x.g || G.goal)), cx = i => padL + gw * (i + 0.5);   // 2.9 목표선은 날마다 그날 목표를 이음(오른쪽 끝 = 오늘 목표)
+  [1, 2, 3, 4, 5].forEach(k => { const vs = gs.map(v => v * k); if (Math.min(...vs) > top) return; const ys = vs.map(v => y(v)), yl = ys[ys.length - 1], vl = vs[vs.length - 1];
+    g += '<path d="M' + padL + "," + ys[0].toFixed(1) + ys.map((v, i) => "L" + cx(i).toFixed(1) + "," + v.toFixed(1)).join("") + "L" + X1 + "," + yl.toFixed(1) + '" fill="none" stroke="' + (k === 1 ? "var(--gold)" : "var(--t" + k + (k === 5 ? "T" : "b") + ")") + '" stroke-width="' + (k === 1 ? 1.5 : 1.3) + '" stroke-dasharray="' + (k === 1 ? "5 5" : "2 4") + '" stroke-linejoin="round" clip-path="url(#dClip)" pointer-events="none"/>';
+    if (vl <= top) g += '<text class="lbl" x="' + (padR > 40 ? X1 + 6 : X1 - 2) + '" y="' + (padR > 40 ? yl + 4 : yl - 5).toFixed(1) + '" text-anchor="' + (padR > 40 ? "start" : "end") + '" fill="' + (k === 1 ? "var(--goldT)" : "var(--t" + k + "T)") + '" stroke="var(--card)" stroke-width="3" paint-order="stroke" pointer-events="none">' + (k === 1 ? "목표 " : k * 100 + "% ") + shortWon(vl) + "원</text>"; });
   el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="최근 ' + n + '일 날마다 매출과 목표선">' + g + "</svg>";
-  el.querySelectorAll("rect[data-i]").forEach(r => { const x = days[+r.dataset.i], ok = typeof x.w === "number", t = ok ? tierOf(x.w / G.goal) : 0;
-    r.addEventListener("mousemove", ev => showTip(ev, (x.now ? "오늘(지금까지) " : mdOf(x.d) + "(" + wdOf(x.d) + ") ") + (ok ? won(x.w) + "원 · 목표의 " + pct(x.w / G.goal) + (t >= 2 ? " · 평균의 " + t + "배 넘음" : "") : "아임웹에서 확인 중")));
+  el.querySelectorAll("rect[data-i]").forEach(r => { const x = days[+r.dataset.i], ok = typeof x.w === "number", gg = x.now ? G.goal : x.g || G.goal, t = ok ? tierOf(x.w / gg) : 0;
+    r.addEventListener("mousemove", ev => showTip(ev, (x.now ? "오늘(지금까지) " : mdOf(x.d) + "(" + wdOf(x.d) + ") ") + (ok ? won(x.w) + "원 · " + (!x.now && x.own ? "그날 목표 " + won(gg) + "원의 " : "목표의 ") + pct(x.w / gg) + (t >= 2 ? " · 평균의 " + t + "배 넘음" : "") : "아임웹에서 확인 중")));
     r.addEventListener("mouseleave", hideTip); });
   const known = G.days.filter(x => typeof x.w === "number"), sum = known.reduce((a, x) => a + x.w, 0), ym = today.slice(0, 6), mo = +ym.slice(4);
   const mtd = known.filter(x => x.d.slice(0, 6) === ym).reduce((a, x) => a + x.w, 0) + T.w, missM = G.days.filter(x => x.d.slice(0, 6) === ym && typeof x.w !== "number").length;
@@ -657,7 +694,7 @@ function dayDraw(M) {
     (G.best ? '<span title="최근 ' + (G.n + 1) + '일(오늘 포함) 가운데">가장 많이 판 날 <b>' + (bestToday ? "오늘 " + won(T.w) : mdOf(G.best.d) + "(" + wdOf(G.best.d) + ") " + won(G.best.w)) + "원</b></span>" : "") +
     '<span title="' + mo + "월 1일부터 지금까지" + (missM ? "(" + missM + "일은 아임웹에서 확인 중)" : "") + '">' + mo + "월 누적 <b>" + won(mtd) + "원</b></span>" +
     (left > 0 ? '<span title="' + mo + "월 누적 " + won(mtd) + "원 + 남은 " + left + "일 × 하루 평균 " + won(G.goal) + '원">남은 ' + left + "일을 평균으로 치면 " + mo + "월 약 <b>" + won(Math.round(est / 1e4)) + "만원</b></span>" : "");
-  $("dLg").innerHTML = '<span><i class="tc"></i>100% 아래</span><span><i class="tc t1"></i>100%+ ' + G.hit + '일</span><span><i class="tc t2"></i>200%+ ' + G.h2 + '일</span><span><i class="tc t3"></i>300%+ ' + G.h3 + '일</span><span><i class="tc gl"></i>목표(' + G.n + "일 평균)</span>";
+  $("dLg").innerHTML = '<span><i class="tc"></i>100% 아래</span><span><i class="tc t1"></i>100%+ ' + G.hit + "일</span>" + [2, 3, 4, 5].map(k => '<span><i class="tc t' + k + '"></i>' + k * 100 + "%+ " + G["h" + k] + "일</span>").join("") + '<span><i class="tc gl"></i>' + (G.own ? "목표(그날 앞 30일 평균)" : "목표(" + G.n + "일 평균)") + "</span>";   // 2.9
 }
 /* ---------- 결제 임팩트(오늘 매출 칸) ---------- */
 function revImpact(amount, gold) {
@@ -789,7 +826,7 @@ function render() {
     const S = BY[e.s] || { n: e.s, c: "#8a93a6" }, k = e.t + "|" + e.s + "|" + e.p, nw = !seenV[k] && now - T0 > 15000; seenV[k] = 1;
     return "<li" + (nw ? ' class="new"' : "") + '><span class="t tnum">' + hhmm(e.t) + '</span><span class="n"><span class="chip" style="font-size:13px"><i style="background:' + S.c + '"></i>' + esc(S.n) + "</span><span>" + esc(pageName(e.p)) + '</span></span><span class="src">' + esc(srcName(e.r)) + (e.f ? "<b>처음</b>" : "") + "</span></li>";
   }).join("") || '<li class="empty">아직 오늘 들어온 사람이 없습니다</li>';
-  $("foot").innerHTML = "결제 · 매출은 성균관컨설팅 아임웹 상점의 실제 결제 주문입니다(입금 대기는 뺌, 20초마다 확인, 손님이 결제하는 중에는 잠시 앞 값). 결제 뒤 취소 · 환불된 주문은 결제 줄과 환불 줄(-금액)로 따로 보이고 매출에서 환불 금액만큼 빠집니다(부분 환불은 환불한 금액만, 건수는 결제만 셈). 무료 검사 · 맛보기는 AIMarker · 카피휴먼 서버가 센 사람 수(같은 브라우저는 6시간에 한 번)입니다. 방문은 사이트마다 따로 셉니다(같은 사람이 두 사이트에 오면 두 번). 11월 27일은 9시 15분부터 셌고 성균관컨설팅 · 논문AI 는 11시쯤, 한국AI윤리위원회는 11시 35분쯤부터 셌습니다(28일부터는 모두 0시부터). 지금 접속은 화면을 보고 있는 사람(보는 동안 30초마다 신호, 1분 15초 안에 신호가 온 사람. 다른 탭 · 앱으로 넘어가면 30초 뒤에 빠지므로, 같은 휴대폰으로 사이트를 보다 현황판으로 넘어와도 30초 동안은 보임)이고, 0명인 사이트 옆 시간은 마지막으로 들어온 때입니다. 방금 들어온 사람은 수집기가 받은 최근 40명(브라우저 번호 없이 사이트 · 페이지 · 들어온 곳만)입니다. 성균관컨설팅 방문은 아임웹 통계와 세는 방법이 다릅니다. 아임웹 홈 화면의 방문자는 아임웹 안내로는 IP 기준이라 더 크게 나오고, 같은 아임웹의 유입 경로 분석 방문자 수는 그보다 적습니다(11월 26일: 홈 75명 · 유입 경로 분석 59명). 현황판은 검색 로봇 · 관리자 화면 · 디자인 모드를 빼고 브라우저마다 하루 한 번 세서 유입 경로 분석 숫자에 더 가깝습니다. 누적 매출은 11월 27일 전까지의 매출을 시작 금액으로 두고, 11월 27일부터 날마다 아임웹 실제 결제(오늘 매출과 같은 규칙)를 더한 값입니다. 순이익은 누적 매출에서 20%를 뺀 금액입니다. 오늘 목표는 오늘을 뺀 최근 30일의 하루 평균 매출(같은 아임웹 실제 결제 기준)을 100%로 둔 것이고, 100%를 넘으면 막대가 금색, 200%(평균의 2배)를 넘으면 분홍, 300%를 넘으면 보라로 바뀌고, 안쪽 막대는 다음 100%까지 채운 만큼입니다(날마다 칸과 최근 30일 매출 막대도 같은 색). 최근 30일 매출의 이번 달 예상은 이번 달 누적에 남은 날 × 30일 평균을 더한 값입니다. 입금 대기는 어제 · 오늘 주문 가운데 가상계좌 · 무통장 입금을 기다리는 주문이고 매출에는 세지 않습니다(입금이 확인되면 그 주문을 낸 날 매출에 더해짐). 하루는 한국 시간 0시부터 다음 날 0시 전까지입니다. 현황판은 보는 동안 방문 5초 · 매출 10초마다, 다른 탭 · 다른 앱으로 가려진 동안에는 방문 1분 · 매출 2분마다 새로 받고, 다시 보면 바로 새로 받습니다(휴대폰은 화면이 꺼지거나 다른 앱으로 가면 브라우저가 페이지를 멈춰, 돌아온 순간 받습니다).";
+  $("foot").innerHTML = "결제 · 매출은 성균관컨설팅 아임웹 상점의 실제 결제 주문입니다(입금 대기는 뺌, 20초마다 확인, 손님이 결제하는 중에는 잠시 앞 값). 결제 뒤 취소 · 환불된 주문은 결제 줄과 환불 줄(-금액)로 따로 보이고 매출에서 환불 금액만큼 빠집니다(부분 환불은 환불한 금액만, 건수는 결제만 셈). 무료 검사 · 맛보기는 AIMarker · 카피휴먼 서버가 센 사람 수(같은 브라우저는 6시간에 한 번)입니다. 방문은 사이트마다 따로 셉니다(같은 사람이 두 사이트에 오면 두 번). 11월 27일은 9시 15분부터 셌고 성균관컨설팅 · 논문AI 는 11시쯤, 한국AI윤리위원회는 11시 35분쯤부터 셌습니다(28일부터는 모두 0시부터). 지금 접속은 화면을 보고 있는 사람(보는 동안 30초마다 신호, 1분 15초 안에 신호가 온 사람. 다른 탭 · 앱으로 넘어가면 30초 뒤에 빠지므로, 같은 휴대폰으로 사이트를 보다 현황판으로 넘어와도 30초 동안은 보임)이고, 0명인 사이트 옆 시간은 마지막으로 들어온 때입니다. 방금 들어온 사람은 수집기가 받은 최근 40명(브라우저 번호 없이 사이트 · 페이지 · 들어온 곳만)입니다. 성균관컨설팅 방문은 아임웹 통계와 세는 방법이 다릅니다. 아임웹 홈 화면의 방문자는 아임웹 안내로는 IP 기준이라 더 크게 나오고, 같은 아임웹의 유입 경로 분석 방문자 수는 그보다 적습니다(11월 26일: 홈 75명 · 유입 경로 분석 59명). 현황판은 검색 로봇 · 관리자 화면 · 디자인 모드를 빼고 브라우저마다 하루 한 번 세서 유입 경로 분석 숫자에 더 가깝습니다. 누적 매출은 11월 27일 전까지의 매출을 시작 금액으로 두고, 11월 27일부터 날마다 아임웹 실제 결제(오늘 매출과 같은 규칙)를 더한 값입니다. 순이익은 누적 매출에서 20%를 뺀 금액입니다. 오늘 목표는 오늘을 뺀 최근 30일의 하루 평균 매출(같은 아임웹 실제 결제 기준)을 100%로 둔 것이고, 100%를 넘으면 막대가 금색, 200%(평균의 2배)를 넘으면 분홍, 300%를 넘으면 보라, 400%를 넘으면 하늘, 500%를 넘으면 무지개로 바뀌고, 안쪽 막대는 다음 100%까지 채운 만큼입니다. 날마다 칸과 최근 30일 매출 막대도 같은 색이고, 지난 날은 그날 목표(그날 앞 30일 하루 평균, 그날 현황판에 보이던 목표)와 견줍니다(최근 30일 매출의 목표선도 날마다 그날 목표를 이음). 최근 30일 매출의 이번 달 예상은 이번 달 누적에 남은 날 × 30일 평균을 더한 값입니다. 입금 대기는 어제 · 오늘 주문 가운데 가상계좌 · 무통장 입금을 기다리는 주문이고 매출에는 세지 않습니다(입금이 확인되면 그 주문을 낸 날 매출에 더해짐). 하루는 한국 시간 0시부터 다음 날 0시 전까지입니다. 현황판은 보는 동안 방문 5초 · 매출 10초마다, 다른 탭 · 다른 앱으로 가려진 동안에는 방문 1분 · 매출 2분마다 새로 받고, 다시 보면 바로 새로 받습니다(휴대폰은 화면이 꺼지거나 다른 앱으로 가면 브라우저가 페이지를 멈춰, 돌아온 순간 받습니다).";
   /* 새 결제 축하 */
   const fresh = M.todayEv.filter(e => !seen[e.id]);
   fresh.forEach(e => { seen[e.id] = 1; });
@@ -816,26 +853,26 @@ function celebrate(e, total, before, goal, demo) { celQ.push({ e, total, before:
 function nextCel() {
   const it = celQ.shift(); if (!it) { celOn = false; return; } celOn = true;
   const S = BY[it.e.s] || { n: "성균관컨설팅", c: "#0e9f6e" }, g = it.goal, ts = $("toast");
-  const tb = g ? tierOf(it.before / g) : 0, ta = g ? tierOf(it.total / g) : 0, up = ta > tb ? ta : 0, hit = up > 0;   // 2.5 100% · 200% · 300%를 넘는 결제마다 축하
+  const tb = g ? tierOf(it.before / g) : 0, ta = g ? tierOf(it.total / g) : 0, up = ta > tb ? ta : 0, hit = up > 0;   // 2.5 100% · 200% · 300%, 2.9 400% · 500%를 넘는 결제마다 축하
   $("tK").textContent = (it.demo ? "미리 보기 · " : "") + (up === 1 ? "오늘 목표 달성!" : up ? "오늘 목표 " + up * 100 + "% 달성!" : "결제 완료");
   $("tA").textContent = "+" + won(it.e.w) + "원";
   $("tS").innerHTML = '<i style="background:' + S.c + '"></i>' + esc(S.n) + " · " + esc(it.demo ? "효과 미리 보기" : prodOf(it.e.n)) + '<div class="muted" style="font-size:14px;margin-top:6px">' + (it.demo ? "실제 매출은 바뀌지 않습니다" : "오늘 매출 " + won(it.total) + "원") + "</div>";
-  const tG = $("tG"), f = $("tGf"); tG.hidden = !g; ts.classList.toggle("gold", up === 1); ts.classList.toggle("t2", up === 2); ts.classList.toggle("t3", up >= 3);
-  ts.classList.toggle("over", !!(g && it.total >= g)); ts.classList.toggle("o2", ta === 2); ts.classList.toggle("o3", ta >= 3);
+  const tG = $("tG"), f = $("tGf"); tG.hidden = !g; ts.classList.toggle("gold", up === 1); [2, 3, 4, 5].forEach(k => ts.classList.toggle("t" + k, up === k));
+  ts.classList.toggle("over", !!(g && it.total >= g)); [2, 3, 4, 5].forEach(k => ts.classList.toggle("o" + k, ta === k));
   if (g) {   // 도네이션 목표처럼: 축하 창 안에서 막대가 결제 전에서 결제 뒤로 차오름(2.5 100%를 넘은 뒤에는 다음 100%까지, 단계를 넘으면 끝까지)
     const p0 = it.before / g, p1 = it.total / g, s0 = lapOf(p0), s1 = up ? 1 : lapOf(p1);
     f.style.transition = "none"; f.style.width = Math.min(100, s0 * 100).toFixed(2) + "%"; void f.offsetWidth; f.style.transition = "";
     requestAnimationFrame(() => { f.style.width = Math.min(100, s1 * 100).toFixed(2) + "%"; });
     $("tGt").innerHTML = "오늘 목표 <b>" + pct(p0) + "</b> → <b>" + pct(p1) + "</b>" + (up === 1 ? " · 평균을 넘었어요" : up ? " · 평균의 " + up + "배를 넘었어요" : p1 < 1 ? " · 목표까지 " + won(g - it.total) + "원" : "");
   }
-  ts.classList.add("on"); confetti(up === 2 ? "#f06595" : up >= 3 ? "#7048e8" : hit ? "#f5b301" : S.c, hit, up); chime(hit); revImpact(it.e.w, hit);
+  ts.classList.add("on"); confetti(up === 2 ? "#f06595" : up === 3 ? "#7048e8" : up === 4 ? "#4dabf7" : up >= 5 ? "#ff6b6b" : hit ? "#f5b301" : S.c, hit, up); chime(hit); revImpact(it.e.w, hit);
   if (it.demo) goalPopDemo(it.e.w, hit);
   setTimeout(() => { ts.classList.remove("on"); setTimeout(nextCel, 500); }, hit ? 6500 : 4500);
 }
 function confetti(c, big, tier) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cv = $("cel"), x = cv.getContext("2d"), dpr = devicePixelRatio || 1; cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const cols = big ? (tier === 2 ? [c, "#ff922b", "#f06595", "#ffd43b", "#ffa8a8", "#ffffff"] : tier >= 3 ? [c, "#9775fa", "#7048e8", "#63e6be", "#4dabf7", "#ffffff"] : [c, "#f5b301", "#ffd43b", "#ff922b", "#ff4d6d", "#ffffff"]) : [c, "#0e9f6e", "#f5b301", "#ff4d6d", "#5b8cff"], P = Array.from({ length: big ? 320 : 170 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 220, y: innerHeight * .28, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)], w: 6 + Math.random() * 6 }));
+  const cols = big ? (tier === 2 ? [c, "#ff922b", "#f06595", "#ffd43b", "#ffa8a8", "#ffffff"] : tier === 3 ? [c, "#9775fa", "#7048e8", "#63e6be", "#4dabf7", "#ffffff"] : tier === 4 ? [c, "#63e6be", "#4dabf7", "#3bc9db", "#a5d8ff", "#ffffff"] : tier >= 5 ? [c, "#ff6b6b", "#ffa94d", "#ffd43b", "#69db7c", "#4dabf7", "#9775fa", "#ffffff"] : [c, "#f5b301", "#ffd43b", "#ff922b", "#ff4d6d", "#ffffff"]) : [c, "#0e9f6e", "#f5b301", "#ff4d6d", "#5b8cff"], P = Array.from({ length: big ? 320 : 170 }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * 220, y: innerHeight * .28, vx: (Math.random() - .5) * 16, vy: -Math.random() * 14 - 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)], w: 6 + Math.random() * 6 }));
   const t0 = performance.now();
   (function f(now) {
     const k = (now - t0) / (big ? 4400 : 3200); x.clearRect(0, 0, innerWidth, innerHeight); if (k > 1) return;
@@ -859,7 +896,7 @@ function goalPopDemo(w, gold) { const card = $("gc"), bar = $("gBar"); if (!card
   const fp = Math.min(1, GL && GL.w != null ? GL.w / GL.goal : 0), el = document.createElement("span"); el.className = "gpop tnum"; el.textContent = "+" + won(w) + "원"; if (gold) el.style.color = "var(--goldT)";
   el.style.left = (bar.offsetLeft + Math.min(Math.max(bar.clientWidth * fp, 60), bar.clientWidth - 60)) + "px"; el.style.top = (bar.offsetTop - 8) + "px"; card.appendChild(el); setTimeout(() => el.remove(), 2700); }
 $("fxB").addEventListener("click", () => {
-  const cur = shown.rev || 0, g = GL ? GL.goal : 0, nx = g ? (Math.min(3, Math.floor(cur / g)) + 1) * g : 0, toGoal = demoN++ % 2 === 1 && g && cur < g * 3, w = toGoal ? Math.max(9900, nx - cur + 9900) : 9900;   // 2.5 이미 넘었으면 다음 단계(200% · 300%) 효과
+  const cur = shown.rev || 0, g = GL ? GL.goal : 0, nx = g ? (Math.min(5, Math.floor(cur / g)) + 1) * g : 0, toGoal = demoN++ % 2 === 1 && g && cur < g * 5, w = toGoal ? Math.max(9900, nx - cur + 9900) : 9900;   // 2.5 이미 넘었으면 다음 단계(200% ~ 500%) 효과
   celebrate({ id: "demo" + Date.now(), t: Date.now(), s: "aimarker.kr", w, n: "효과 미리 보기" }, cur + w, cur, g, true);
 });
 $("snd").addEventListener("click", () => { sound = !sound; $("snd").setAttribute("aria-pressed", sound); $("snd").textContent = sound ? "소리 끄기" : "소리 켜기"; try { localStorage.setItem("lv_snd", sound ? "1" : ""); } catch (e) {} if (sound) chime(); });
