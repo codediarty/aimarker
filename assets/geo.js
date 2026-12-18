@@ -153,7 +153,7 @@
           var tr = document.createElement('tr'); tr.innerHTML = '<td class="n">' + esc(u) + '</td><td colspan="4"><span class="note">읽는 중…</span></td>'; tb.appendChild(tr);
           return AM.call('am.geo', { url: u, cid: cid() }, 70000).then(function (r) {
             if (!r || !r.ok) throw r || {};
-            if (!r.feed) { tr.innerHTML = '<td class="n">' + esc(u) + '</td><td colspan="3" class="err">상품 페이지로 보이지 않습니다(가격 · 구매 단추 · Product 정보 없음)</td><td>' + r.score + '</td>'; return; }
+            if (!r.feed) { tr.innerHTML = '<td class="n">' + esc(u) + '</td><td colspan="3" class="err">상품 페이지로 보이지 않습니다(가격 · 구매 버튼 · Product 정보 없음)</td><td>' + r.score + '</td>'; return; }
             rows.push(r.feed);
             tr.innerHTML = '<td class="n">' + esc(u) + '</td><td>' + esc(r.feed.title) + '</td><td>' + esc(r.feed.price || '없음') + '</td><td>' + esc(r.feed.brand || '없음') + '</td><td>' + r.score + '</td>';
           }).catch(function (e) { tr.innerHTML = '<td class="n">' + esc(u) + '</td><td colspan="4" class="err">' + esc((e && (e.message || e.msg)) || '읽지 못했습니다') + '</td>'; });
