@@ -173,8 +173,8 @@ BUNDLES = [{"id": "bundle-trust", "name": "AI 신뢰 올인원", "who": "소규�
 
 
 def tiers_html(key, root, pick=None):
-    """요금 칸(11.0): 이름 · 대상 → 값 → 보조 줄(12개월, 보통 얼마부터) → 단추 → 포함 기능.
-    값과 단추가 칸마다 같은 높이에 오도록 모든 칸이 같은 다섯 줄 구조. 주 단추(파랑)는 '추천' 칸 하나만.
+    """요금 칸(11.0): 이름 · 대상 → 값 → 보조 줄(12개월, 보통 얼마부터) → 버튼 → 포함 기능.
+    값과 버튼이 칸마다 같은 높이에 오도록 모든 칸이 같은 다섯 줄 구조. 주 버튼(파랑)는 '추천' 칸 하나만.
     pick: 그 페이지가 권하는 칸 id 끝(예: {{tiers:geo:pro}} 이면 geo-pro 를 '추천'으로, 다른 칸의 추천은 뺌)."""
     c = CATALOG[key]
     out = []
@@ -349,7 +349,7 @@ def credit_guide_html():
             '<p>별도의 월 구독료 없이 충전한 토큰으로 AI 작성률 검사와 AI 휴머나이징을 이용할 수 있습니다. 충전 금액이 높을수록 토큰당 이용 가격이 낮아져 더욱 합리적으로 이용할 수 있습니다.</p></div>'
             '<ol class="gd-s"><li><b>1</b><span><strong>고르고 결제</strong>성균관컨설팅 결제 페이지에서 회원가입 없이 토스페이 · 카드</span></li>'
             '<li><b>2</b><span><strong>메일로 코드</strong>보통 1분 안에 token@aimarker.kr 에서 16자리 코드</span></li>'
-            '<li><b>3</b><span><strong>바로 이어서</strong>메일의 단추를 누르면 코드가 들어간 채로 열리고, 쓴 만큼만 빠집니다</span></li></ol></div>')
+            '<li><b>3</b><span><strong>바로 이어서</strong>메일의 버튼을 누르면 코드가 들어간 채로 열리고, 쓴 만큼만 빠집니다</span></li></ol></div>')
 
 
 def credits_html(mode, root):
@@ -963,7 +963,7 @@ def page(meta, body):
         look = 'data-style="inline" data-theme="light"' if meta.get("layout") != "app" else 'data-side="right"'
         scripts += ('<script src="%sm.js?v=%s" data-name="AIMarker" data-use="text image" data-level="assist" data-review="all" '
                     'data-privacy="1" data-auto="0" %s data-date="2026-10" defer></script>' % (root, VER, look))
-        if meta.get("layout") != "app" and meta.get("key", "") not in NOTICE_INLINE_KEYS:   # 바로 앞 m.js(지연 실행)가 읽기 전에, 본문 옆 여백이 단추보다 넓은 화면(1480px 이상)이면 떠 있는 단추로(도구 화면 · 좁은 화면은 바닥글 그대로)
+        if meta.get("layout") != "app" and meta.get("key", "") not in NOTICE_INLINE_KEYS:   # 바로 앞 m.js(지연 실행)가 읽기 전에, 본문 옆 여백이 버튼보다 넓은 화면(1480px 이상)이면 떠 있는 버튼으로(도구 화면 · 좁은 화면은 바닥글 그대로)
             scripts += ('<script>(function(s){try{if(s&&window.matchMedia&&matchMedia("(min-width:1480px)").matches){s.setAttribute("data-style","badge");s.setAttribute("data-side","left")}}catch(e){}})(document.currentScript&&document.currentScript.previousElementSibling)</script>')
     pre = "".join('<script src="%s"></script>' % s.strip() for s in meta.get("prescripts", "").split(",") if s.strip())
     # 13.10 CSS 두 묶음(앞: am.css + 예전 CSS + 페이지 CSS, 뒤: 글꼴 + v9 · v10 · v11 · v13). 순서는 예전과 같음
