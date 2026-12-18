@@ -450,7 +450,7 @@
   if (ios || inApp) show(true);
   function steps() {
     if (inApp) return ['오른쪽 위(또는 아래) 메뉴에서 <b>다른 브라우저로 열기</b>를 누르세요.', '크롬이나 사파리에서 열린 aimarker.kr 에서 다시 <b>앱 설치</b>를 누르세요.'];
-    if (ios) return ['사파리 아래(아이패드는 위)의 <b>공유</b> 단추(네모에 위 화살표)를 누르세요.', '목록을 내려 <b>홈 화면에 추가</b>를 누르세요.', '오른쪽 위 <b>추가</b>를 누르면 홈 화면에 AIMarker 앱이 생깁니다.'];
+    if (ios) return ['사파리 아래(아이패드는 위)의 <b>공유</b> 버튼(네모에 위 화살표)를 누르세요.', '목록을 내려 <b>홈 화면에 추가</b>를 누르세요.', '오른쪽 위 <b>추가</b>를 누르면 홈 화면에 AIMarker 앱이 생깁니다.'];
     return ['브라우저 주소창 오른쪽의 <b>설치</b> 아이콘이나 메뉴(⋮)의 <b>앱 설치</b> · <b>홈 화면에 추가</b>를 누르세요.', '설치하면 홈 화면 · 시작 메뉴에서 AIMarker 를 앱처럼 바로 엽니다.'];
   }
   function close() { if (!dlg) return; dlg.remove(); dlg = null; document.removeEventListener('keydown', onKey, true); if (last && last.focus) last.focus(); }
