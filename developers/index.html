@@ -189,7 +189,7 @@ am = AIMarker(os.environ["AIMARKER_KEY"])
 m = am.mark_text("ChatGPT로 정리한 회의록", label="ai_assisted", tools=["ChatGPT"])
 print(m["id"], m["url"], m["key"])
 
-# 파일: 판독은 Node.js 의 aim-extract 로(npx 가 있으면 자동)
+# 파일: 판독은 Node.js 의 aim-extract 로(npx 가 있으면 바로 실행)
 try:
     m = am.mark_file("banner.jpg", label="auto")
 except AIMarkerError as e:
@@ -416,7 +416,7 @@ sha256sum day.txt                   # = jq -r .root day.json
       </div></div>
       <div class="tabpane" role="tabpanel"><div class="grid g2 dev-try">
         <div class="form3"><div class="field"><label for="ptext">text</label><textarea class="txt" id="ptext" rows="5">피부과 의사가 추천하는 다이어트 젤리! 먹기만 해도 살 빠지고 부작용 없어요. #협찬</textarea></div>
-          <div class="grid g2"><div class="field"><label for="pind">ind</label><select class="sel" id="pind"><option value="">(자동)</option><option>gen</option><option>food</option><option>hfood</option><option>cos</option><option>med</option><option>fin</option></select></div>
+          <div class="grid g2"><div class="field"><label for="pind">ind</label><select class="sel" id="pind"><option value="">(업종 판별)</option><option>gen</option><option>food</option><option>hfood</option><option>cos</option><option>med</option><option>fin</option></select></div>
           <div class="field"><label>flags</label><div class="chk-opts" style="margin-top:4px"><label><input type="checkbox" id="pspon" checked><span>sponsored</span></label><label><input type="checkbox" id="pperson"><span>aiPerson</span></label></div></div></div>
           <button class="btn btn-p mt16" type="button" id="prun"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><span>am.check 호출</span></button></div>
         <div class="code" style="max-height:520px;overflow:auto"><div class="code-h"><span>응답</span><span id="pms"></span></div><pre class="code-b" id="pout">{ "ok": true, ... }</pre></div>
@@ -427,7 +427,7 @@ sha256sum day.txt                   # = jq -r .root day.json
 
 <section class="blk soft" id="samples">
   <div class="wrap">
-    <div class="blk-h"><span class="k">자동화 도구</span><h2>시트, n8n, curl에서 바로</h2></div>
+    <div class="blk-h"><span class="k">업무 도구</span><h2>시트, n8n, curl에서 바로</h2></div>
     <div class="code mt24" data-tabs>
       <div class="tabs code-tabs" role="tablist" aria-label="예시">
         <button type="button" role="tab" aria-selected="true">구글 시트 함수</button>
