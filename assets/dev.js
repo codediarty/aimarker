@@ -87,7 +87,7 @@
       if (!r || !r.ok) throw new Error(r && r.message || '발급하지 못했어요');
       if (!r.key) { show('ok', '접수되었습니다.'); return; }
       show('ok', '<b>체험 키가 나왔어요. 지금 복사해 안전한 곳(서버 환경 변수)에 보관하세요. 다시 보여 드리지 않습니다.</b><div class="code mt12"><div class="code-h"><span>' + (r.days ? '체험 키 · ' + r.days + '일 동안 ' + r.quota + '회' + (r.until ? ' · ' + U.esc(r.until) + '까지' : '') : '하루 ' + r.quota + '회') + ' · ' + U.esc(r.id) + '</span><button class="btn btn-g btn-s" type="button" data-copy="#newKey"><span>복사</span></button></div><div class="code-b" id="newKey">' + U.esc(r.key) + '</div></div>');
-      f.querySelectorAll('input,textarea').forEach(function (x) { x.disabled = true; });
+      f.querySelectorAll('input,textarea').forEach(function (x) { x.disabled = true; }); btn.textContent = '발급 완료';
       if (window.gtag) try { window.gtag('event', 'api_key'); } catch (eG) { /* 무시 */ }
     }).catch(function (e2) { show('err', U.esc(e2.message || '지금은 발급하지 못했어요. contact@skkc.co.kr로 문의해 주세요.')); btn.disabled = false; btn.textContent = '체험 키 받기'; });
   });
