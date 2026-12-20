@@ -13,7 +13,7 @@ AI 에이전트(Claude · Cursor · VS Code · Codex · Gemini CLI 등)가 이�
 
 ## 준비
 
-1. https://aimarker.kr/developers/#key 에서 무료 API 키를 받습니다.
+1. https://aimarker.kr/developers/#key 에서 체험 키(받은 날부터 3일 동안 50회)를 받습니다.
 2. Node.js 18 이상이 필요합니다. 의존성은 없습니다. `sharp` 가 설치돼 있으면 비슷한 이미지 찾기에 쓰는 지각 해시도 만듭니다(선택).
 
 ## 설정
