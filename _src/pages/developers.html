@@ -90,7 +90,7 @@ AIMarker.verify_mark(m["cred"])   # {"ok": True, ...}</pre></div>
 
 <section class="blk" id="flow">
   <div class="wrap">
-    <div class="blk-h"><span class="k">동작 방식</span><h2>원본은 그 자리에, 근거와 서명만 오갑니다</h2><p>판정 규칙과 생성 도구 지문은 서버에만 있고, 파일을 읽는 판독기는 공개되어 있습니다. 같은 파일이면 어디서 불러도 같은 판정이 나옵니다.</p></div>
+    <div class="blk-h"><span class="k">동작 방식</span><h2>원본 파일은 전송하지 않고, 근거와 서명만 주고받습니다</h2><p>판정 규칙과 생성 도구 지문은 서버에서만 관리하며, 파일 판독기는 공개되어 있습니다. 같은 파일은 어느 환경에서 호출해도 같은 판정 결과를 반환합니다.</p></div>
     <ol class="dev-flow">
       <li><b>이 기기에서 판독</b><span>출처 판독기 <a href="{{root}}lib/aim-extract.js">aim-extract</a>가 파일을 읽어 특징값(features)과 서명 검증용 조각(pack)을 만듭니다. 원본, 픽셀, 글 원문은 보내지 않습니다.</span></li>
       <li><b>서버가 판정</b><span><code>am.analyze</code>: C2PA 서명 재검증, 생성 기록, 도구 지문으로 AI 사용 여부(used, not_used, unknown), 근거 등급, 고를 수 있는 표시(allowed)를 정합니다.</span></li>
@@ -102,7 +102,7 @@ AIMarker.verify_mark(m["cred"])   # {"ok": True, ...}</pre></div>
 
 <section class="blk soft" id="mcp">
   <div class="wrap">
-    <div class="blk-h"><span class="k">MCP 서버 2.4</span><h2>Claude, Cursor, VS Code, Codex에 한 번만 설정하세요</h2><p>Node.js 18 이상에서 의존성 없이 동작합니다. 출처 판독기가 내장되어 있어, 에이전트가 이 컴퓨터의 파일을 직접 확인하고 마크를 받아 표시본까지 저장합니다.</p></div>
+    <div class="blk-h"><span class="k">MCP 서버 2.4</span><h2>Claude, Cursor, VS Code, Codex를 한 번의 설정으로 연동합니다</h2><p>Node.js 18 이상에서 별도 의존성 없이 동작합니다. 출처 판독기가 내장되어 있어 에이전트가 로컬 파일을 직접 확인하고, 마크 발급과 표시본 저장까지 처리합니다.</p></div>
     <div class="code mt24" data-tabs>
       <div class="tabs code-tabs" role="tablist" aria-label="MCP 설정">
         <button type="button" role="tab" aria-selected="true">Claude Desktop, Cursor, Gemini CLI</button>
@@ -163,7 +163,7 @@ node aimarker-mcp.mjs --features 사진.jpg   # 서버로 보내는 특징값만
 
 <section class="blk" id="sdk">
   <div class="wrap">
-    <div class="blk-h"><span class="k">SDK 1.1</span><h2>파일 하나로 붙이는 JavaScript, Python 클라이언트</h2><p>의존성이 없습니다. JavaScript SDK에는 출처 판독기가 내장되어 있어 파일 바이트를 그대로 넘기면 됩니다. Python SDK는 글, 서명 확인을 표준 라이브러리로 처리하고, 파일 판독은 Node.js로 합니다. 서버 쪽 코드에서 사용하고, API 키는 환경 변수에 보관하세요.</p></div>
+    <div class="blk-h"><span class="k">SDK 1.1</span><h2>파일 하나로 연동하는 JavaScript · Python SDK</h2><p>별도 의존성이 필요하지 않습니다. JavaScript SDK는 출처 판독기를 내장하고 있어 파일 바이트를 그대로 전달하면 됩니다. Python SDK는 텍스트 확인과 서명 검증을 표준 라이브러리로 처리하며, 파일 판독에는 Node.js를 사용합니다. SDK는 서버 측 코드에서 사용하고, API 키는 환경 변수에 보관해 주세요.</p></div>
     <div class="code mt24" data-tabs>
       <div class="tabs code-tabs" role="tablist" aria-label="SDK">
         <button type="button" role="tab" aria-selected="true">JavaScript</button>
@@ -236,7 +236,7 @@ await writeFile('report.csv', report.csv(R));   // 파일마다 판정 · 근거
 
 <section class="blk soft" id="tools">
   <div class="wrap">
-    <div class="blk-h"><span class="k">함수 호출</span><h2>내 코드의 LLM에 도구로 붙이기</h2><p>도구 정의 JSON을 그대로 넣고, 실행은 <a class="nw" href="{{root}}sdk/aimarker-tools.mjs">aimarker-tools.mjs</a>(SDK와 같은 폴더)에 맡기세요. 파일 경로는 실행 환경에서 읽어 특징값으로 바꾸고, 오류(CONFIRM, CONFLICT, DECLARE)는 모델이 읽을 수 있게 그대로 돌려줍니다.</p></div>
+    <div class="blk-h"><span class="k">함수 호출</span><h2>자체 LLM 애플리케이션에 도구로 연동</h2><p>도구 정의 JSON을 그대로 등록하고, 실행은 <a class="nw" href="{{root}}sdk/aimarker-tools.mjs">aimarker-tools.mjs</a>(SDK와 같은 폴더)가 처리합니다. 파일 경로는 실행 환경에서 읽어 특징값으로 변환하며, 오류(CONFIRM, CONFLICT, DECLARE)는 모델이 해석할 수 있도록 그대로 반환합니다.</p></div>
     <div class="dl3">
       <a href="tools/openai.json">{{ico:download}}<b>OpenAI</b><span>Responses API 도구 형식</span></a>
       <a href="tools/anthropic.json">{{ico:download}}<b>Claude</b><span>Messages API 도구 사용</span></a>
@@ -285,7 +285,7 @@ while (res.output.some((o) =&gt; o.type === 'function_call')) {
 
 <section class="blk" id="prompt">
   <div class="wrap">
-    <div class="blk-h"><span class="k">에이전트 지침</span><h2>AI에게 이렇게 일러 두세요</h2><p>맞춤 GPT, Claude 프로젝트, 사내 에이전트의 지침(system prompt)에 붙여 넣으면 됩니다.</p></div>
+    <div class="blk-h"><span class="k">에이전트 지침</span><h2>AI 에이전트 권장 지침</h2><p>맞춤 GPT, Claude 프로젝트, 사내 에이전트의 지침(system prompt)에 그대로 적용할 수 있습니다.</p></div>
     <div class="code mt24"><div class="code-h"><span>지침</span><button class="btn btn-g btn-s" type="button" data-copy="#sp"><span>복사</span></button></div><pre class="code-b prose" id="sp">이미지 · 영상 · 오디오 · 글을 사용자에게 넘기거나 게시하기 전에 aimarker_analyze_file(글은 aimarker_analyze_text)로 AI 사용 근거를 확인한다.
 - 표시가 필요하면 aimarker_mark 로 마크를 받는다. 파일에 근거가 있으면 label 을 auto 로 둔다.
 - 표시는 verdict.allowed 안에서만 고른다. 근거가 없으면 사용자에게 실제 AI 사용 여부와 사용한 도구를 묻고, 그 답으로 발급한다.
@@ -299,7 +299,7 @@ while (res.output.some((o) =&gt; o.type === 'function_call')) {
 
 <section class="blk soft" id="api">
   <div class="wrap">
-    <div class="blk-h"><span class="k">API 레퍼런스</span><h2>주소는 하나, 동작은 action으로</h2><p>모든 요청은 같은 주소로 POST하고, 본문의 action으로 동작을 고릅니다. 본문은 JSON(Content-Type: text/plain)이고 응답도 JSON입니다. 서버가 302로 결과 주소를 알려 주니 리다이렉트를 따라가세요. 응답은 보통 3~8초 걸립니다.</p></div>
+    <div class="blk-h"><span class="k">API 레퍼런스</span><h2>하나의 주소, action으로 기능 지정</h2><p>모든 요청은 하나의 주소로 POST하며, 본문의 action 값으로 기능을 지정합니다. 요청 본문은 JSON(Content-Type: text/plain)이며 응답도 JSON으로 반환됩니다. 서버가 302 응답으로 결과 주소를 안내하므로 리다이렉트를 허용해 주세요. 응답에는 보통 3~8초가 소요됩니다.</p></div>
     <div class="code mt24"><div class="code-h"><span>주소(POST)</span><button class="btn btn-g btn-s" type="button" data-copy="#apiUrl"><span>복사</span></button></div><div class="code-b" id="apiUrl">https://script.google.com/macros/s/AKfycby6Mo_qORon9V0ZnMeN4xUFx-yzD1gOh5xBbyZJl25vBsHbF6aealbLYs3gWGqeMrsr7Q/exec</div></div>
     <div class="kvt-wrap"><table class="kvt mono api">
       <thead><tr><th>action</th><th>하는 일</th><th>주요 입력</th><th>주요 출력</th></tr></thead>
@@ -344,7 +344,7 @@ jq -s '{action:"am.analyzebatch", key:"amk_발급받은_키", items:[to_entries[
 <section class="blk" id="errors">
   <style>.errt{width:100%;border-collapse:collapse;margin-top:24px;font-size:14.5px}.errt th,.errt td{text-align:left;padding:12px 14px;border-top:1px solid #E7E8EA;vertical-align:top}.errt thead th{border-top:0;font-size:13px;color:#5F6368;font-weight:750}.errt td:first-child{white-space:nowrap}.errt code{font-weight:800}.errt-w{overflow-x:auto;border:1px solid #E7E8EA;border-radius:16px;background:#fff}</style>
   <div class="wrap">
-    <div class="blk-h"><span class="k">오류 코드</span><h2>오류는 code로 구분합니다</h2><p>응답은 HTTP 200으로 오며, 성공 여부는 <code>ok</code>, 오류 내용은 <code>code</code>와 <code>message</code>로 판단합니다. API 키로 보낸 요청의 응답에는 요청 번호 <code>rid</code>가 붙습니다. 문의하실 때 rid를 함께 보내 주시면 바로 확인합니다.</p></div>
+    <div class="blk-h"><span class="k">오류 코드</span><h2>오류는 code로 구분합니다</h2><p>모든 응답은 HTTP 200으로 반환되며, 성공 여부는 <code>ok</code>, 오류 내용은 <code>code</code>와 <code>message</code>로 확인합니다. API 키를 사용한 요청의 응답에는 요청 번호 <code>rid</code>가 포함됩니다. 문의 시 rid를 함께 전달해 주시면 신속하게 확인해 드립니다.</p></div>
     <div class="errt-w"><table class="errt">
       <thead><tr><th>code</th><th>의미</th><th>대응</th></tr></thead>
       <tbody>
@@ -366,7 +366,7 @@ jq -s '{action:"am.analyzebatch", key:"amk_발급받은_키", items:[to_entries[
 
 <section class="blk" id="verify">
   <div class="wrap">
-    <div class="blk-h"><span class="k">서명 확인</span><h2>AIMarker 서버에 묻지 않고 마크를 확인하는 법</h2><p>마크마다 붙는 서명(cred)은 JWS(EdDSA, Ed25519)이며, 표시본 파일 안(XMP aimarker:Credential)에도 들어 있습니다. 공개키는 <a class="nw" href="{{root}}.well-known/aimarker-keys.json">/.well-known/aimarker-keys.json</a>에 있습니다. 서명이 맞으면 그 마크 번호, 표시, 근거, 원본 해시를 AIMarker가 발급했다는 뜻입니다.</p></div>
+    <div class="blk-h"><span class="k">서명 확인</span><h2>AIMarker 서버 없이 마크를 검증하는 방법</h2><p>모든 마크에는 JWS(EdDSA, Ed25519) 서명(cred)이 포함되며, 표시본 파일의 XMP(aimarker:Credential)에도 기록됩니다. 공개키는 <a class="nw" href="{{root}}.well-known/aimarker-keys.json">/.well-known/aimarker-keys.json</a>에서 제공합니다. 서명이 유효하면 해당 마크 번호, 표시, 근거, 원본 해시가 AIMarker에서 발급되었음을 의미합니다.</p></div>
     <div class="code mt24" data-tabs>
       <div class="tabs code-tabs" role="tablist" aria-label="서명 확인">
         <button type="button" role="tab" aria-selected="true">브라우저, Node 20+</button>
@@ -393,7 +393,7 @@ const claims = JSON.parse(new TextDecoder().decode(b64u(p)));         // sub · 
 
 <section class="blk soft" id="anchor">
   <div class="wrap">
-    <div class="blk-h"><span class="k">공개 앵커</span><h2>하루치 원장은 우리도 바꿀 수 없습니다</h2><p>매일 0시 10분이 지나면 전날 원장(발급, 변경, 철회 기록)을 글 하나로 묶고, 그 SHA-256(뿌리 해시)을 OpenTimestamps 달력 서버 세 곳에 올립니다. 이전 날의 뿌리 해시를 함께 넣어 날마다 사슬로 이어지므로, 지난 기록을 고치면 뿌리 해시가 달라집니다.</p></div>
+    <div class="blk-h"><span class="k">공개 앵커</span><h2>공개 앵커에 고정된 원장은 AIMarker도 변경할 수 없습니다</h2><p>매일 0시 10분 이후 전날 원장(발급, 변경, 철회 기록)을 하나로 묶고, 그 SHA-256 값(뿌리 해시)을 OpenTimestamps 캘린더 서버 3곳에 기록합니다. 전날의 뿌리 해시를 함께 포함해 날짜별로 연결하므로, 지난 기록이 수정되면 뿌리 해시가 달라집니다.</p></div>
     <div class="code mt24"><div class="code-h"><span>터미널, jq, OpenTimestamps 클라이언트</span><button class="btn btn-g btn-s" type="button" data-copy="#an1"><span>복사</span></button></div><pre class="code-b" id="an1">API='https://script.google.com/macros/s/AKfycby6Mo_qORon9V0ZnMeN4xUFx-yzD1gOh5xBbyZJl25vBsHbF6aealbLYs3gWGqeMrsr7Q/exec'
 curl -sL -H 'Content-Type: text/plain' -d '{"action":"am.anchor","date":"2026-10-16"}' "$API" &gt; day.json
 jq -j .text day.json &gt; day.txt      # 그날 원장 글(끝 줄바꿈까지 그대로)
@@ -404,7 +404,7 @@ sha256sum day.txt                   # = jq -r .root day.json
 
 <section class="blk" id="try">
   <div class="wrap">
-    <div class="blk-h"><span class="k">직접 호출해 보기</span><h2>실제 응답부터 확인해 보세요</h2><p>이 화면에서 파일을 읽어, 서버로 보내는 특징값과 <code>am.analyze</code> 응답을 그대로 보여 드립니다. 파일은 이 브라우저에서만 읽습니다. 내 코드에서 호출할 때는 본문에 key를 함께 보내세요.</p></div>
+    <div class="blk-h"><span class="k">직접 호출해 보기</span><h2>실제 API 응답을 확인해 보세요</h2><p>선택한 파일에서 추출해 서버로 전송하는 특징값과 <code>am.analyze</code> 응답을 그대로 표시합니다. 파일은 현재 브라우저에서만 읽습니다. 직접 호출하실 때는 요청 본문에 key를 함께 넣어 주세요.</p></div>
     <div class="code mt24" data-tabs>
       <div class="tabs code-tabs" role="tablist" aria-label="불러 보기">
         <button type="button" role="tab" aria-selected="true">파일 확인 am.analyze</button>
@@ -436,7 +436,7 @@ sha256sum day.txt                   # = jq -r .root day.json
 
 <section class="blk soft" id="samples">
   <div class="wrap">
-    <div class="blk-h"><span class="k">업무 도구</span><h2>시트, n8n, curl에서 바로</h2></div>
+    <div class="blk-h"><span class="k">업무 도구</span><h2>구글 시트 · n8n · curl 연동 예제</h2></div>
     <div class="code mt24" data-tabs>
       <div class="tabs code-tabs" role="tablist" aria-label="예시">
         <button type="button" role="tab" aria-selected="true">구글 시트 함수</button>
@@ -476,7 +476,7 @@ node aimarker-mcp.mjs --features banner.jpg | jq -c '. + {action:"am.analyze", k
 
 <section class="blk" id="docs">
   <div class="wrap">
-    <div class="blk-h"><span class="k">AI가 읽는 문서</span><h2>에이전트와 코딩 도구에 이 주소를 알려 주세요</h2></div>
+    <div class="blk-h"><span class="k">AI가 읽는 문서</span><h2>AI 에이전트 · 코딩 도구용 문서 주소</h2></div>
     <div class="dl3 six">
       <a href="{{root}}llms.txt">{{ico:file}}<b>llms.txt</b><span>사이트 요약과 문서 목록</span></a>
       <a href="{{root}}llms-full.txt">{{ico:file}}<b class="nw">llms-full.txt</b><span>API 전체 설명을 한 파일로</span></a>
@@ -491,7 +491,7 @@ node aimarker-mcp.mjs --features banner.jpg | jq -c '. + {action:"am.analyze", k
 <section class="blk soft" id="review">
   <style>.rv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.rv3>div{background:#fff;border:1px solid #E7E8EA;border-radius:16px;padding:22px 22px 18px}.rv3 h3{font-size:17px;font-weight:850;letter-spacing:-.02em}.rv3 ul{margin:12px 0 0;padding-left:18px;font-size:14.5px;line-height:1.7;color:#3C4043}.rv3 li+li{margin-top:6px}.rv3 a{font-weight:800}@media (max-width:900px){.rv3{grid-template-columns:1fr}}</style>
   <div class="wrap">
-    <div class="blk-h"><span class="k">도입 검토 자료</span><h2>내부 검토에 필요한 내용을 한곳에 모았습니다</h2><p>보안 · 개인정보 처리 방식, 신뢰 구조, 결과 예시를 확인하실 수 있습니다.</p></div>
+    <div class="blk-h"><span class="k">도입 검토 자료</span><h2>도입 검토에 필요한 자료를 한곳에 정리했습니다</h2><p>보안 · 개인정보 처리 방식, 신뢰 구조, 결과 예시를 확인하실 수 있습니다.</p></div>
     <div class="rv3">
       <div><h3>보안 · 개인정보 처리</h3><ul>
         <li>이미지 · 영상 원본은 전송하지 않습니다. 고객 쪽에서 추출한 특징값과 서명 검증용 조각만 오갑니다.</li>
