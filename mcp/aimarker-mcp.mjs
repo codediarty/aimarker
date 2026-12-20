@@ -1664,7 +1664,7 @@ const TOOLS = [
     inputSchema: { type: 'object', properties: { url: { type: 'string', minLength: 4, maxLength: 300, description: '사이트 · 상품 쪽 주소(예: myshop.co.kr/product/123)' } }, required: ['url'] },
     annotations: { title: 'GEO 진단 · AI 상품 피드', ...RO } },
   { name: 'aimarker_detect_text', title: 'AI 작성률 · 판정(글)',
-    description: '글을 서버로 보내 AI 작성률(0~100: AI 검출 문장의 글자 비율)과 판정(안전 · 고위험 · 부적합, AIMarker 판정 기준 1.0) · 판정 근거 · 구간별 검출 · AI 문체 특성 · 종합 분석 의견과 AI 패턴이 몰린 문장을 받습니다. 결정적 모델과 정해진 기준이라 같은 글은 언제나 같은 값 · 같은 판정입니다. 추정일 뿐 증명이 아니니 결과만으로 사람을 판단하지 마세요. 글은 저장하지 않습니다. 한 번에 6,000자. 무료 키는 맛보기(판정 · 수치는 같은 값, 문장 위치는 가장 뚜렷한 2개만)이고, 이용권 코드(pass)나 유료 키면 모든 문장 · 구간을 받습니다.',
+    description: '글을 서버로 보내 AI 작성률(0~100: AI 검출 문장의 글자 비율)과 판정(안전 · 고위험 · 부적합, AIMarker 판정 기준 1.0) · 판정 근거 · 구간별 검출 · AI 문체 특성 · 종합 분석 의견과 AI 패턴이 몰린 문장을 받습니다. 결정적 모델과 정해진 기준이라 같은 글은 언제나 같은 값 · 같은 판정입니다. 추정일 뿐 증명이 아니니 결과만으로 사람을 판단하지 마세요. 글은 저장하지 않습니다. 한 번에 6,000자. 체험 키는 맛보기(판정 · 수치는 같은 값, 문장 위치는 가장 뚜렷한 2개만)이고, 토큰 코드(pass)를 함께 보내면 모든 문장 · 구간을 받습니다.',
     inputSchema: { type: 'object', properties: { text: { type: 'string', minLength: 1, maxLength: 6000, description: '확인할 글(6,000자까지)' }, pass: { type: 'string', maxLength: 24, description: '개인 이용권 코드(선택, 예: K7Q4-F9XD-2MTA-8PLW). 없으면 환경 변수 AIMARKER_PASS 를 씁니다. 한 번 부를 때 이용권 1회를 씁니다(600자 이하는 세지 않음).' } }, required: ['text'] },
     annotations: { title: 'AI 작성률 · 판정', ...RO } },
   { name: 'aimarker_scan_site', title: '사이트 진단(부가 기능)',
@@ -1711,7 +1711,7 @@ const fail = (msg) => ({ content: [{ type: 'text', text: msg }], isError: true }
 const markUrl = (id) => SITE + '/m/?id=' + encodeURIComponent(id);
 
 async function api(action, body, { keyless } = {}) {
-  if (!KEY && !keyless) throw new ToolError('AIMARKER_KEY 환경 변수가 없습니다. https://aimarker.kr/developers/#key 에서 무료 API 키를 받아 MCP 설정의 env 에 AIMARKER_KEY 로 넣어 주세요.');
+  if (!KEY && !keyless) throw new ToolError('AIMARKER_KEY 환경 변수가 없습니다. https://aimarker.kr/developers/#key 에서 체험 키를 받아 MCP 설정의 env 에 AIMARKER_KEY 로 넣어 주세요.');
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TIMEOUT);
   let res, txt;
