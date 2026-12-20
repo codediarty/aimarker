@@ -79,7 +79,7 @@
   var f = $('#keyForm'), t0 = Date.now();
   if (!f) return;
   function show(cls, html) { var m = f.querySelector('.msg'); m.className = 'msg on ' + cls; m.innerHTML = html; }
-  var KEY_ERR = { MAIL: '기업 이메일로 신청해 주세요. 개인 메일(Gmail, 네이버 등)과 휴대전화 번호로는 발급되지 않습니다.', CONTACT: '기업 이메일을 입력해 주세요.', ORG: '기업·기관명을 입력해 주세요.', ONE: '해당 기업 이메일 도메인으로 이미 발급된 체험 키가 있습니다. 추가 이용은 contact@skkc.co.kr 로 문의해 주세요.', BUSY: '현재 발급 요청이 많습니다. 잠시 후 다시 시도해 주세요.', SLOW: '입력하신 내용을 확인한 뒤 다시 시도해 주세요.', DEF: '현재 API 키를 발급할 수 없습니다. contact@skkc.co.kr 로 문의해 주세요.' };
+  var KEY_ERR = { MAIL: '기업 이메일로 신청해 주세요. 개인 메일(Gmail, 네이버 등)과 휴대전화 번호로는 발급되지 않습니다.', CONTACT: '기업 이메일을 입력해 주세요.', ORG: '기업·기관명을 입력해 주세요.', ONE: '해당 기업 이메일 도메인으로 이미 발급된 체험 키가 있습니다. 추가 이용은 contact@skkc.co.kr 로 문의해 주세요.', BUSY: '오늘 발급 가능한 수량이 모두 소진되었습니다. 내일 다시 시도하시거나 contact@skkc.co.kr 로 문의해 주세요.', SLOW: '입력하신 내용을 확인한 뒤 다시 시도해 주세요.', DEF: '현재 API 키를 발급할 수 없습니다. contact@skkc.co.kr 로 문의해 주세요.' };
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!f.agree.checked) { show('err', '개인정보 수집 · 이용과 이용약관에 동의해 주세요.'); return; }
@@ -91,5 +91,19 @@
       f.querySelectorAll('input,textarea').forEach(function (x) { x.disabled = true; }); btn.textContent = 'API 키 발급 완료';
       if (window.gtag) try { window.gtag('event', 'api_key'); } catch (eG) { /* 무시 */ }
     }).catch(function (e2) { show('err', U.esc(e2.message || KEY_ERR.DEF)); btn.disabled = false; btn.textContent = 'API 체험 키 발급'; });
+  });
+  /* 2026.12.20 남은 횟수 확인(am.keyinfo, 호출 수에 넣지 않음. 키는 보내기만 하고 저장하지 않음) */
+  var kb = $('#kchkBtn'), ki = $('#kchkKey'), ko = $('#kchkOut');
+  if (kb && ki && ko) kb.addEventListener('click', function () {
+    var k = String(ki.value || '').trim();
+    if (!/^amk_[0-9a-f]{32}$/.test(k)) { ko.className = 'kchk-o err'; ko.textContent = 'API 키 형식이 올바르지 않습니다. 발급받은 키(amk_로 시작)를 그대로 넣어 주세요.'; return; }
+    kb.disabled = true; ko.className = 'kchk-o'; ko.textContent = '확인 중';
+    AM.call('am.keyinfo', { key: k }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.message) || KEY_ERR.DEF);
+      var t;
+      if (r.plan === '체험') t = 'API 체험 키 · 남은 호출 ' + r.calls.left + '/' + r.calls.limit + '회 · AI 마크 발급 ' + r.marks.left + '/' + r.marks.limit + '건' + (r.expiresAt ? ' · ' + r.expiresAt + '까지' : '') + (r.active ? '' : ' (체험이 종료되었습니다)');
+      else t = 'API 키(' + r.plan + ') · 오늘 남은 호출 ' + r.daily.left + '/' + r.daily.limit + '회' + (r.expiresAt ? ' · ' + r.expiresAt + '까지' : '') + (r.active ? '' : ' (이용 기간이 종료되었습니다)');
+      ko.className = 'kchk-o'; ko.textContent = t;
+    }).catch(function (e) { ko.className = 'kchk-o err'; ko.textContent = (e && e.message) || KEY_ERR.DEF; }).then(function () { kb.disabled = false; });
   });
 })();
