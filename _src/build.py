@@ -434,7 +434,7 @@ def credit_rates_html(root):
     t = tier("label", "label-business"); a, b = crs(t)
     row("AI 마킹 비즈니스", "사이트 3개", "설치와 위치 규칙 설정은 저희가, 매주 누락 점검, 사내 가이드, API 대량 발급과 감사 기록", a, b, buy("label-business"))
     row("파일 AI 마킹", "이미지, 영상, 문서", "보이는 AI 마크와 파일 속 기록, 서명 마크(웹 도구), 폴더 연결, 공유하기", "무료", "", link("mark/", "마크 넣기"), True)
-    row("API 마크 발급, 확인", "서비스와 AI 에이전트", "서명 마크 발급과 서버 확인(무료 키는 하루 300회)", "발급 100건 50토큰", "확인 100건 10토큰 · 마크 확인 페이지는 무료", link("developers/#key", "키 받기"))
+    row("API 마크 발급, 확인", "서비스와 AI 에이전트", "서명 마크 발급과 서버 확인(체험 키는 3일 동안 50회)", "발급 100건 50토큰", "확인 100건 10토큰 · 마크 확인 페이지는 무료", link("developers/#key", "키 받기"))
     t = tier("service", "service-starter"); a, b = crs(t)
     row("AI 서비스 마킹 스타터", "생성형 AI 서비스", "결과물 서명 마크 월 1만 건, 사전 고지 문구, 내려받기 안내 창", a, b, buy("service-starter"))
     t = tier("service", "service-growth"); a, b = crs(t)
