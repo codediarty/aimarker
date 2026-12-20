@@ -31,7 +31,7 @@
           <tr class="grp"><th colspan="3">AI 작성률 검사, 휴머나이징에 더하기</th></tr>
           <tr><th>브랜드 말투 규칙</th><td>우리 브랜드가 쓰지 않는 말, 바꿔 쓸 말, 꼭 넣을 말, 기본 말투를 함께 정리해, 작업 공간의 광고 문구 검수와 API 휴머나이징에 같은 규칙으로 넣습니다</td><td class="pr">4,900토큰<small>1회</small></td></tr>
           <tr class="grp"><th colspan="3">운영과 연동</th></tr>
-          <tr><th>API 유료 키</th><td>하루 1만 회, AI 작성률 검사, 휴머나이징의 전체 결과(MCP 포함). 마크 발급, 확인은 아래 사용량으로</td><td class="pr">월 990토큰</td></tr>
+          <tr><th>API 유료 키</th><td>하루 1만 회까지 API, MCP로 연결. 마크 발급, 확인은 아래 사용량으로, AI 작성률 검사와 휴머나이징의 전체 결과는 토큰 코드로 사용한 만큼</td><td class="pr">월 990토큰</td></tr>
           <tr><th>전담 매니저, 우선 지원</th><td>영업일 당일 답변, 분기마다 점검 회의</td><td class="pr">월 1,900토큰</td></tr>
           <tr id="usage"><th>API 사용량</th><td>마크 발급 건당 0.5토큰, 확인 건당 0.1토큰부터. 플랫폼, AI 서비스가 자기 서비스 안에서 사용하는 방식이며, <a href="{{root}}developers/#key">API 체험 키</a>(3일 동안 50회)로 먼저 연결해 볼 수 있습니다</td><td class="pr">사용한 만큼</td></tr>
           <tr><th>대량 처리</th><td>지난 콘텐츠 수만 건을 한 번에 확인, 마킹하는 일회성 작업. 200개까지는 <a href="{{root}}report/">일괄 리포트</a>로 바로 해 볼 수 있습니다</td><td class="pr">견적</td></tr>
