@@ -158,7 +158,7 @@
   var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* 판정 기준 AMJ-1.6(서버 detect.js와 같은 숫자 · 같은 문장 틀). 여러 조각(6,000자씩)을 합칠 때만 사이트에서 다시 계산 */
   var J = { HI: 85, MID: 65, SHORT: 60, SEG_AI: 20, UNFIT_RATE: 40, RISK_RATE: 20, UNFIT_SEG: 50,
-    B: { unfit: ['부적합', '부적합 · 개선 필요'], risk: ['고위험', '고위험 · 수정 권고'], safe: ['안전', '안전 · AI 패턴 적음'], short: ['판단 보류', '판단 보류 · 글이 짧음'] } };
+    B: { unfit: ['부적합', '부적합 · 개선 필요'], risk: ['고위험', '고위험 · 수정 필요'], safe: ['안전', '안전 · AI 패턴 적음'], short: ['판단 보류', '판단 보류 · 글이 짧음'] } };
   var PRODS = [   // 13.17(10.31) 새 요금(대표): 라이트 · 플러스 · 프로(BEST 추천, 기본) · 맥스(최고 혜택) = 아임웹 96 · 97 · 98 · 99(build.py CREDITS 와 같게. 서버 products 는 결제 페이지 주소만 가져옴)
     { id: 'lt', name: '라이트', price: 9900, cr: 100, base: 100, per: '99원', who: '가볍게 AI 작성률 낮추기', doc: '레포트', pg: 10 },
     { id: 'pl', name: '플러스', price: 19900, cr: 350, base: 350, per: '약 57원', who: '합리적으로 AI 작성률 낮추기', doc: '레포트', pg: 35 },
@@ -964,7 +964,7 @@
         (F.top ? '<div><span>구간</span><p class="go"><button type="button" class="hz9-go" data-seg="' + F.top.no + '">구간 ' + pad3(F.top.no) + ' · ' + F.top.share + '%</button>' + (F.ai.length > 1 ? '<small>검출 구간 ' + F.ai.length + '곳 가운데 가장 많음</small>' : '') + '</p></div>' : '') + '</div>';
     } else if (M.opDetailN > 0) fx = '<div class="hz9-fx lk">' + ico('lock') + '<p><b>먼저 고칠 문장과 가장 많이 검출된 구간</b><span>토큰으로 열면 눌러서 바로 찾아갑니다</span></p></div>';
     return '<section class="hz9-op"><h3>종합 분석 의견</h3><ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-      '<div class="hz9-adv ' + bandCls(k) + '"><b>' + ({ unfit: '개선 필요', risk: '수정 권고' }[k] || '참고') + '</b><p>' + esc(ADV[k] || ADV.short) + '</p></div>' + fx + '</section>';
+      '<div class="hz9-adv ' + bandCls(k) + '"><b>' + ({ unfit: '개선 필요', risk: '수정 필요' }[k] || '참고') + '</b><p>' + esc(ADV[k] || ADV.short) + '</p></div>' + fx + '</section>';
   }
   function featHtml(M) {
     var F = M.feat || [];
@@ -1023,7 +1023,7 @@
       var ai = M.segs.filter(function (g) { return g.ai; }).sort(function (a, b) { return b.share - a.share || b.a - a.a || a.no - b.no; }), MAX = 8;
       var head = ai.length ? (segN === 1 ? '글 전체(1구간) <b>검출</b>' : segN + '구간 가운데 <b>' + ai.length + '구간</b> 검출') : (segN === 1 ? '글 전체(1구간)가 검출 기준 미만' : segN + '구간 모두 검출 기준 미만');
       return '<section class="hz9-sec hz9-tiles"><div class="hz9-sec-h"><h3>구간별 검출 현황</h3><p>' + head + ' · 구간 글자의 ' + J.SEG_AI + '% 이상이 AI 검출 문장이면 검출 구간</p></div>' + mapHtml(M) +
-        (ai.length ? '<div class="hz9-tl">' + ai.map(function (g, k) { return '<button type="button" class="hz9-t" data-seg="' + g.no + '"' + (k >= MAX && !S.allT ? ' hidden' : '') + '><span class="h"><b>구간 ' + pad3(g.no) + '</b><em>' + (g.share >= 50 ? '수정 권고' : '확인 권고') + '</em></span><strong>' + g.share + '<small>%</small></strong><i class="hz9-bar" aria-hidden="true"><i style="width:' + g.share + '%"></i></i><small>' + n2(g.c) + '자 가운데 ' + n2(g.a) + '자 검출</small></button>'; }).join('') + '</div>' +
+        (ai.length ? '<div class="hz9-tl">' + ai.map(function (g, k) { return '<button type="button" class="hz9-t" data-seg="' + g.no + '"' + (k >= MAX && !S.allT ? ' hidden' : '') + '><span class="h"><b>구간 ' + pad3(g.no) + '</b><em>' + (g.share >= 50 ? '수정 필요' : '확인 권고') + '</em></span><strong>' + g.share + '<small>%</small></strong><i class="hz9-bar" aria-hidden="true"><i style="width:' + g.share + '%"></i></i><small>' + n2(g.c) + '자 가운데 ' + n2(g.a) + '자 검출</small></button>'; }).join('') + '</div>' +
           (ai.length > MAX && !S.allT ? '<button type="button" class="hz9-allt" data-allt>검출 구간 ' + ai.length + '곳 모두 보기(검출이 많은 순)</button>' : '') : '') + '</section>';
     }
     if (!M.segAi || !segN) return '';
@@ -1048,7 +1048,7 @@
     }
     return h ? h + '</p>' : '';
   }
-  function segHead(g) { return '<div class="hz9-sh"><b>구간 ' + pad3(g.no) + '</b><em class="hz9-ai">AI 검출 ' + g.share + '%</em><span>' + n2(g.c) + '자 가운데 ' + n2(g.a) + '자 · ' + (g.share >= 50 ? '수정 권고' : '확인 권고') + '</span></div>'; }
+  function segHead(g) { return '<div class="hz9-sh"><b>구간 ' + pad3(g.no) + '</b><em class="hz9-ai">AI 검출 ' + g.share + '%</em><span>' + n2(g.c) + '자 가운데 ' + n2(g.a) + '자 · ' + (g.share >= 50 ? '수정 필요' : '확인 권고') + '</span></div>'; }
   function docHtml(M) {
     var h = '';
     if (M.full && M.segs.length) {
@@ -2023,7 +2023,7 @@
     var el = document.getElementById('hzReport');
     if (!el) { el = document.createElement('section'); el.id = 'hzReport'; document.body.appendChild(el); }
     var b = M.band, n = nAi(M), segN = M.segs.length || M.segN, pct = function (a, c) { return c ? Math.round(a / c * 100) : 0; };
-    var rows = M.segs.filter(function (g) { return g.ai; }).map(function (g) { return '<tr><td>' + pad3(g.no) + '</td><td>' + n2(g.c) + '자</td><td>' + n2(g.a) + '자</td><td><b>' + g.share + '%</b></td><td>' + ((g.hi || 0) + (g.mid || 0) + (g.low || 0)) + '문장</td><td>' + esc((g.feat || []).map(function (c) { var f = (M.feat || []).filter(function (x) { return x.cat === c; })[0]; return f ? f.name : ''; }).filter(Boolean).join(', ') || '문장 짜임 · 말투') + '</td><td>' + (g.share >= 50 ? '수정 권고' : '확인 권고') + '</td></tr>'; }).join('');
+    var rows = M.segs.filter(function (g) { return g.ai; }).map(function (g) { return '<tr><td>' + pad3(g.no) + '</td><td>' + n2(g.c) + '자</td><td>' + n2(g.a) + '자</td><td><b>' + g.share + '%</b></td><td>' + ((g.hi || 0) + (g.mid || 0) + (g.low || 0)) + '문장</td><td>' + esc((g.feat || []).map(function (c) { var f = (M.feat || []).filter(function (x) { return x.cat === c; })[0]; return f ? f.name : ''; }).filter(Boolean).join(', ') || '문장 짜임 · 말투') + '</td><td>' + (g.share >= 50 ? '수정 필요' : '확인 권고') + '</td></tr>'; }).join('');
     var featRows = (M.feat || []).map(function (f) { return '<tr><td><b>' + esc(f.name) + '</b><small>' + esc(q2(f.why || '')) + '</small></td><td>' + f.segs + '구간</td><td>' + f.share + '%</td><td>' + f.n + '건</td><td>' + (f.tags || []).map(function (t) { return '“' + esc(t) + '”'; }).join(' · ') + '</td></tr>'; }).join('');
     var keepE = S.edits, keepS = S.sel; S.edits = {}; S.sel = -1;   // 결과서는 검사한 그 글로(다시 검사하지 않은 고친 문장은 넣지 않음)
     var docH = docHtml(M).replace(/ tabindex="-?\d" role="button"/g, ''); S.edits = keepE; S.sel = keepS;
@@ -2041,7 +2041,7 @@
     el.innerHTML = '<div class="rp8"><header class="rp8-top"><div><small>AIMarker · aimarker.kr</small><h1>AI 작성률 검사 결과상세내역서</h1></div><dl><div><dt>검사 번호</dt><dd>' + esc(M.cn) + '</dd></div><div><dt>발행일</dt><dd>' + esc(stamp(new Date())) + '</dd></div><div><dt>판정 기준</dt><dd>' + esc(M.critName || 'AIMarker 판정 기준 1.6') + '</dd></div><div><dt>판별 모델</dt><dd>' + esc(M.model || 'det') + '</dd></div></dl></header>' +
       '<section class="rp8-sum ' + bandCls(b.key) + '"><div class="g">' + gauge(M.rate, b, { chars: M.chars }) + '</div><div class="j"><p class="hz9-hl">' + stIco(b.key) + '<span>' + esc(headOf(b)) + '</span></p><p class="sub">' + esc(subLine(M)) + '</p><div class="hz9-row"><span class="hz9-lbl">판정</span>' + chip(b) + '</div>' + scaleFor(M) + whyHtml(b) + '</div></section>' +
       '<table class="rp8-kv"><tr><th>검사한 글</th><td>' + docName + ' · ' + n2(M.chars) + '자(공백 제외) · ' + n2(M.n) + '문장</td><th>' + (isCr() ? '토큰 코드' : '이용권') + '</th><td>' + esc(S.ps ? (S.ps.credit ? (S.ps.biz ? '기업 토큰' : '토큰') : S.ps.name) : '토큰') + '</td></tr><tr><th>AI 검출 글자 수</th><td>' + n2(fChars(M)) + ' / ' + n2(M.chars) + '자(본문의 ' + (M.chars ? Math.round(fChars(M) / M.chars * 100) : 0) + '%, AI 작성률 ' + M.rate + '%)</td><th>AI 검출 구간 수</th><td>' + M.segAi + ' / ' + segN + '구간(' + pct(M.segAi, segN) + '%)</td></tr><tr><th>AI 검출 문장 수</th><td>' + n + ' / ' + n2(M.n) + '문장(' + pct(n, M.n) + '%)</td><th>AI 대화창 흔적</th><td>' + (M.chat ? M.chatList.map(function (c) { return esc(c.name) + ' ' + c.n + '곳'; }).join(', ') : '없음') + '</td></tr></table>' +
-      '<h2>종합 분석 의견</h2><ul class="rp8-op">' + M.opinion.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="rp8-adv ' + bandCls(b.key) + '"><b>' + ({ unfit: '개선 필요', risk: '수정 권고' }[b.key] || '참고') + '</b>' + esc(ADV[b.key] || ADV.short) + '</p>' + (M.opDetail.length ? '<ul class="rp8-fix">' + M.opDetail.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + secs + '</div>';
+      '<h2>종합 분석 의견</h2><ul class="rp8-op">' + M.opinion.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="rp8-adv ' + bandCls(b.key) + '"><b>' + ({ unfit: '개선 필요', risk: '수정 필요' }[b.key] || '참고') + '</b>' + esc(ADV[b.key] || ADV.short) + '</p>' + (M.opDetail.length ? '<ul class="rp8-fix">' + M.opDetail.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + secs + '</div>';
     var done = function () { document.body.classList.remove('hz7-printing'); window.removeEventListener('afterprint', done); };
     window.addEventListener('afterprint', done);
     document.body.classList.add('hz7-printing');
